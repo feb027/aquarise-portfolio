@@ -29,12 +29,20 @@ const THEMES = {
   },
 };
 
+function escXml(str) {
+  return String(str)
+    .replaceAll('&', '&amp;')
+    .replaceAll('<', '&lt;')
+    .replaceAll('>', '&gt;')
+    .replaceAll('"', '&quot;');
+}
+
 function makePill(label, width, themeName) {
   const t = THEMES[themeName];
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="30" viewBox="0 0 ${width} 30" fill="none">
   <rect x="0.75" y="0.75" width="${width - 1.5}" height="28.5" rx="14.25" fill="${t.pillBg}" stroke="${t.border}" stroke-width="1"/>
   <circle cx="15" cy="15" r="3" fill="${t.accent}"/>
-  <text x="26" y="19" fill="${t.fg}" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, sans-serif" font-size="12" font-weight="600">${label}</text>
+  <text x="26" y="19" fill="${t.fg}" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, sans-serif" font-size="12" font-weight="600">${escXml(label)}</text>
 </svg>`;
 }
 
@@ -67,30 +75,30 @@ function makeHero(themeName) {
   <text x="42" y="220" fill="${t.accent}" class="mono" font-size="12">60 FPS LOW-END TARGET</text>
   <text x="218" y="220" fill="${t.muted}" class="mono" font-size="12">· 0 KB AUDIO MP3S · BROTLI -76%</text>
 
-  <!-- Miniature 5-Card Tactile Hand Illustration -->
-  <g transform="translate(600, 48)">
-    <g transform="translate(0, 22) rotate(-14 44 68)">
+  <!-- Miniature 5-Card Tactile Hand Illustration (symmetric fan) -->
+  <g transform="translate(592, 54)">
+    <g transform="translate(0, 20) rotate(-14 37 53)">
       <rect width="74" height="106" rx="10" fill="${t.card}" stroke="${t.border}" stroke-width="1.2"/>
       <circle cx="14" cy="16" r="2.5" fill="${t.accent}" opacity="0.65"/>
       <rect x="12" y="76" width="36" height="3" rx="1.5" fill="${t.muted}" opacity="0.35"/>
     </g>
-    <g transform="translate(46, 10) rotate(-7 44 68)">
+    <g transform="translate(46, 8) rotate(-7 37 53)">
       <rect width="74" height="106" rx="10" fill="${t.card}" stroke="${t.border}" stroke-width="1.2"/>
       <circle cx="14" cy="16" r="2.5" fill="${t.accent}" opacity="0.8"/>
       <rect x="12" y="76" width="42" height="3" rx="1.5" fill="${t.muted}" opacity="0.45"/>
     </g>
-    <g transform="translate(148, 10) rotate(7 44 68)">
+    <g transform="translate(152, 8) rotate(7 37 53)">
       <rect width="74" height="106" rx="10" fill="${t.card}" stroke="${t.border}" stroke-width="1.2"/>
       <circle cx="14" cy="16" r="2.5" fill="${t.accent}" opacity="0.8"/>
       <rect x="12" y="76" width="38" height="3" rx="1.5" fill="${t.muted}" opacity="0.45"/>
     </g>
-    <g transform="translate(190, 22) rotate(14 44 68)">
+    <g transform="translate(198, 20) rotate(14 37 53)">
       <rect width="74" height="106" rx="10" fill="${t.card}" stroke="${t.border}" stroke-width="1.2"/>
       <circle cx="14" cy="16" r="2.5" fill="${t.accent}" opacity="0.65"/>
       <rect x="12" y="76" width="34" height="3" rx="1.5" fill="${t.muted}" opacity="0.35"/>
     </g>
     <!-- Active Center Card -->
-    <g class="card-center" transform="translate(94, -4)">
+    <g class="card-center" transform="translate(94, -6)">
       <rect width="84" height="118" rx="12" fill="${t.activeCard}" stroke="${t.accent}" stroke-width="1.8"/>
       <circle cx="16" cy="18" r="3" fill="${t.accent}"/>
       <text x="26" y="21" fill="${t.activeInk}" class="title" font-size="10">Projects</text>
@@ -107,12 +115,12 @@ function makeFeatureCard(indexLabel, title, line1, line2, metric, themeName) {
   const t = THEMES[themeName];
   return `<svg xmlns="http://www.w3.org/2000/svg" width="292" height="148" viewBox="0 0 292 148" fill="none">
   <rect x="0.75" y="0.75" width="290.5" height="146.5" rx="14" fill="${t.card}" stroke="${t.border}" stroke-width="1.1"/>
-  <text x="20" y="30" fill="${t.accent}" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="11" font-weight="600">${indexLabel}</text>
-  <text x="20" y="56" fill="${t.fg}" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, sans-serif" font-size="16" font-weight="700">${title}</text>
-  <text x="20" y="80" fill="${t.muted}" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, sans-serif" font-size="12.5">${line1}</text>
-  <text x="20" y="98" fill="${t.muted}" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, sans-serif" font-size="12.5">${line2}</text>
+  <text x="20" y="30" fill="${t.accent}" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="11" font-weight="600">${escXml(indexLabel)}</text>
+  <text x="20" y="56" fill="${t.fg}" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, sans-serif" font-size="16" font-weight="700">${escXml(title)}</text>
+  <text x="20" y="80" fill="${t.muted}" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, sans-serif" font-size="12.5">${escXml(line1)}</text>
+  <text x="20" y="98" fill="${t.muted}" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, sans-serif" font-size="12.5">${escXml(line2)}</text>
   <line x1="20" y1="116" x2="272" y2="116" stroke="${t.border}" stroke-width="1"/>
-  <text x="20" y="134" fill="${t.fg}" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="11">${metric}</text>
+  <text x="20" y="134" fill="${t.fg}" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="11">${escXml(metric)}</text>
 </svg>`;
 }
 

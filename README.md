@@ -42,13 +42,13 @@ pnpm build          # Static Astro build + Brotli/Gzip precompression
 
 ```mermaid
 flowchart LR
-    U[Browser / AI Agent] --> CF[Cloudflare Edge Tunnel]
-    CF --> CADDY[Caddy :80 on Ubuntu Homelab]
-    CADDY -->|Accept: text/markdown| LLMS[/llms.txt]
-    CADDY -->|/healthz| HZ[200 JSON Status]
-    CADDY -->|precompressed .br / .gz| CUR[Atomic Symlink current -> releases/ts]
-    CADDY -->|missing route| NF[HTTP 404 + Draggable 404 Card]
-    CADDY -->|JSON structured logs| GA[GoAccess 1.8.1 TUI]
+    U["Browser / AI Agent"] --> CF["Cloudflare Edge Tunnel"]
+    CF --> CADDY["Caddy :80 on Ubuntu Homelab"]
+    CADDY -->|"Accept: text/markdown"| LLMS["/llms.txt (Markdown)"]
+    CADDY -->|"/healthz"| HZ["200 JSON Status"]
+    CADDY -->|"precompressed .br / .gz"| CUR["Atomic Symlink (current)"]
+    CADDY -->|"missing route"| NF["HTTP 404 + Draggable Card"]
+    CADDY -->|"JSON structured logs"| GA["GoAccess 1.8.1 TUI"]
 ```
 
 - **Zero-Downtime Atomic Deploy (`pnpm ship`):** Runs `pnpm test`, `pnpm check`, `pnpm build` + `scripts/precompress.mjs` (Brotli q11 + Gzip l9, **-76% static payload**), uploads via SSH key without `sudo`, swaps `/var/www/portfolio-final/current` atomically, retains the last 3 releases, and verifies live `200`/`404` endpoints.
