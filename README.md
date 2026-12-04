@@ -8,9 +8,9 @@
 <p>
   <a href="https://febnawanfr.my.id">
     <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="./.github/assets/hero-dark.svg">
-      <source media="(prefers-color-scheme: light)" srcset="./.github/assets/hero-light.svg">
-      <img alt="aquarise — Interactive software engineering portfolio of Febnawan Fatur Rochman" src="./.github/assets/hero-dark.svg" width="100%">
+      <source media="(prefers-color-scheme: dark)" srcset="./.github/assets/hero-dark.svg?v=2">
+      <source media="(prefers-color-scheme: light)" srcset="./.github/assets/hero-light.svg?v=2">
+      <img alt="aquarise — Interactive software engineering portfolio of Febnawan Fatur Rochman" src="./.github/assets/hero-dark.svg?v=2" width="100%">
     </picture>
   </a>
 </p>
@@ -19,11 +19,7 @@
   Personal software engineering portfolio of <strong>Febnawan Fatur Rochman</strong> (<a href="https://febnawanfr.my.id">febnawanfr.my.id</a>). Built with <strong>Astro 7</strong>, <strong>React 19 Islands</strong>, <strong>Tailwind CSS v4</strong>, and <strong>pure Web Audio synthesis</strong> to hold 60 FPS on modest hardware while serving 19 domain-authentic interactive project showcases, a XeLaTeX-compiled ATS resume, and Agent-Era GEO endpoints.
 </p>
 
-<p>
-  <a href="https://febnawanfr.my.id/projects/"><picture><source media="(prefers-color-scheme: dark)" srcset="./.github/assets/card-ui-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./.github/assets/card-ui-light.svg"><img alt="01 Tactile Card Hand and 19 Bespoke Project Worlds" src="./.github/assets/card-ui-dark.svg" width="32.8%"></picture></a>
-  <a href="https://febnawanfr.my.id/lab/"><picture><source media="(prefers-color-scheme: dark)" srcset="./.github/assets/card-audio-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./.github/assets/card-audio-light.svg"><img alt="02 Procedural Web Audio Foley with 0 KB MP3s" src="./.github/assets/card-audio-dark.svg" width="32.8%"></picture></a>
-  <a href="https://febnawanfr.my.id/llms.txt"><picture><source media="(prefers-color-scheme: dark)" srcset="./.github/assets/card-edge-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./.github/assets/card-edge-light.svg"><img alt="03 Self-Hosted Caddy Edge with Brotli and Agent Markdown API" src="./.github/assets/card-edge-dark.svg" width="32.8%"></picture></a>
-</p>
+<p><a href="https://febnawanfr.my.id/projects/"><picture><source media="(prefers-color-scheme: dark)" srcset="./.github/assets/card-ui-dark.svg?v=2"><source media="(prefers-color-scheme: light)" srcset="./.github/assets/card-ui-light.svg?v=2"><img alt="01 Tactile Card Hand and 19 Bespoke Project Worlds" src="./.github/assets/card-ui-dark.svg?v=2" width="32.6%"></picture></a> <a href="https://febnawanfr.my.id/lab/"><picture><source media="(prefers-color-scheme: dark)" srcset="./.github/assets/card-audio-dark.svg?v=2"><source media="(prefers-color-scheme: light)" srcset="./.github/assets/card-audio-light.svg?v=2"><img alt="02 Procedural Web Audio Foley with 0 KB MP3s" src="./.github/assets/card-audio-dark.svg?v=2" width="32.6%"></picture></a> <a href="https://febnawanfr.my.id/llms.txt"><picture><source media="(prefers-color-scheme: dark)" srcset="./.github/assets/card-edge-dark.svg?v=2"><source media="(prefers-color-scheme: light)" srcset="./.github/assets/card-edge-light.svg?v=2"><img alt="03 Self-Hosted Caddy Edge with Brotli and Agent Markdown API" src="./.github/assets/card-edge-dark.svg?v=2" width="32.6%"></picture></a></p>
 
 ## Quick Start
 

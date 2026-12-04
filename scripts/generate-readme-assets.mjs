@@ -97,15 +97,17 @@ function makeHero(themeName) {
       <circle cx="14" cy="16" r="2.5" fill="${t.accent}" opacity="0.65"/>
       <rect x="12" y="76" width="34" height="3" rx="1.5" fill="${t.muted}" opacity="0.35"/>
     </g>
-    <!-- Active Center Card -->
-    <g class="card-center" transform="translate(94, -6)">
-      <rect width="84" height="118" rx="12" fill="${t.activeCard}" stroke="${t.accent}" stroke-width="1.8"/>
-      <circle cx="16" cy="18" r="3" fill="${t.accent}"/>
-      <text x="26" y="21" fill="${t.activeInk}" class="title" font-size="10">Projects</text>
-      <text x="16" y="54" fill="${t.activeInk}" class="mono" font-size="22" font-weight="700">19</text>
-      <rect x="16" y="74" width="52" height="3" rx="1.5" fill="${t.accent}"/>
-      <rect x="16" y="86" width="38" height="3" rx="1.5" fill="${t.activeInk}" opacity="0.25"/>
-      <rect x="16" y="96" width="46" height="3" rx="1.5" fill="${t.activeInk}" opacity="0.2"/>
+    <!-- Active Center Card (outer g positions cleanly; inner g floats vertically) -->
+    <g transform="translate(94, -6)">
+      <g class="card-center">
+        <rect width="84" height="118" rx="12" fill="${t.activeCard}" stroke="${t.accent}" stroke-width="1.8"/>
+        <circle cx="16" cy="18" r="3" fill="${t.accent}"/>
+        <text x="26" y="21" fill="${t.activeInk}" class="title" font-size="10">Projects</text>
+        <text x="16" y="54" fill="${t.activeInk}" class="mono" font-size="22" font-weight="700">19</text>
+        <rect x="16" y="74" width="52" height="3" rx="1.5" fill="${t.accent}"/>
+        <rect x="16" y="86" width="38" height="3" rx="1.5" fill="${t.activeInk}" opacity="0.25"/>
+        <rect x="16" y="96" width="46" height="3" rx="1.5" fill="${t.activeInk}" opacity="0.2"/>
+      </g>
     </g>
   </g>
 </svg>`;
