@@ -36,6 +36,9 @@ if (-not $SkipChecks) {
 pnpm build
 if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 
+pnpm verify
+if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
 $releaseId = Get-Date -Format "yyyyMMdd-HHmmss"
 $tarPath = Join-Path $env:TEMP "portfolio-$releaseId.tar.gz"
 $remoteTar = "/tmp/portfolio-$releaseId.tar.gz"
@@ -68,7 +71,7 @@ echo "Retained releases: `$(ls -1 $RemoteBase/releases | tr '\n' ' ')"
 }
 
 Write-Host "[deploy] Verifying live endpoints on $SiteUrl ..." -ForegroundColor Cyan
-$checks = @("/", "/healthz", "/resume/", "/cv-febnawan.pdf", "/llms.txt", "/sitemap.xml")
+$checks = @("/", "/healthz", "/resume/", "/cv-febnawan.pdf", "/llms.txt", "/sitemap.xml", "/og/resume.png", "/og/work/mic-hp.png", "/work/mic-hp.md", "/notes/zero-mp3-web-audio.md")
 foreach ($path in $checks) {
   $status = curl.exe -s -o NUL -w "%{http_code}" "$SiteUrl$path"
   if ($status -ne "200") {

@@ -6,6 +6,10 @@ import tailwindcss from '@tailwindcss/vite';
 export default defineConfig({
   site: 'https://febnawanfr.my.id',
   devToolbar: { enabled: false },
+  prefetch: {
+    prefetchAll: true,
+    defaultStrategy: 'hover',
+  },
   integrations: [react(), mdx()],
   vite: {
     plugins: [tailwindcss()],

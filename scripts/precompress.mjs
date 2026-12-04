@@ -11,6 +11,7 @@ const COMPRESSIBLE_EXTS = new Set([
   '.svg',
   '.xml',
   '.txt',
+  '.md',
   '.json',
   '.webmanifest',
 ]);

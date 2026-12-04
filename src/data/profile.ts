@@ -66,7 +66,7 @@ export const PROFILE = {
     linkedin: 'https://www.linkedin.com/in/febnawan-fr/',
     steam: 'https://steamcommunity.com/id/feb07_',
     osu: 'https://osu.ppy.sh/users/16110534',
-    portfolio: 'https://aquarise.my.id',
+    portfolio: 'https://febnawanfr.my.id',
   },
   stack: [
     {
@@ -99,7 +99,7 @@ export const PROFILE = {
     updated: 'December 2026',
     items: [
       'Finishing final-year Informatics thesis on INT8 quantization of YOLO26 for CPU-only people counting.',
-      'Rebuilding aquarise.my.id as a fast, tactile, Astro 7 modular portfolio that runs smoothly on low-end laptops.',
+      'Running febnawanfr.my.id on a self-hosted Caddy + Cloudflare Tunnel edge with Astro 7, procedural Web Audio, and agent-ready Markdown endpoints.',
       'Shipping low-latency Rust audio utilities and web tooling between CS2, Valorant, Destiny 2, and osu! sessions.',
     ],
   },

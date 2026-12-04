@@ -18,7 +18,7 @@ const notes: NoteRowItem[] = rawNotes.map((entry) => ({
 }));
 ---
 
-<BaseLayout title="Now & Notes | aquarise" description="Active focus tracks and short engineering notes by Febnawan.">
+<BaseLayout title="Now & Notes | aquarise" description="Active focus tracks and short engineering notes by Febnawan." ogImage="/og/now.png">
   <section transition:name="portal-now">
     <NowStream client:load updated={PROFILE.now.updated} notes={notes} />
   </section>

@@ -35,7 +35,7 @@ const FOCUS_TRACKS = [
     id: 'portfolio',
     stamp: 'W48 · SHIPPING',
     phase: 'Polishing',
-    title: 'Crafting aquarise.my.id as a low-end 60fps Astro 7 experience',
+    title: 'Crafting febnawanfr.my.id as a low-end 60fps Astro 7 experience',
     detail:
       'Refining the 5-portal symmetric card hand, per-project interactive worlds, custom 1.5px SVG transitions, and full-viewport Lab physics sandbox.',
     receipt: '19 public repos showcased',

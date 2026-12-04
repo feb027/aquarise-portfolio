@@ -8,6 +8,7 @@
     "build": "astro build && node scripts/precompress.mjs",
     "preview": "astro preview",
     "check": "astro check",
+    "verify": "node scripts/verify-build.mjs",
     "test": "vitest run",
     "test:watch": "vitest",
     "ship": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/deploy.ps1",
@@ -27,8 +28,6 @@
     "@tailwindcss/vite": "^4.3.5",
     "astro": "^7.4.14",
     "cmdk": "^1.1.1",
-    "embla-carousel-react": "^8.6.0",
-    "embla-carousel-wheel-gestures": "^8.1.0",
     "lucide-react": "^0.544.0",
     "motion": "^14.14.0",
     "nanostores": "^1.5.5",
@@ -40,8 +39,13 @@
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.6",
+    "@fontsource/instrument-sans": "^5.3.0",
+    "@fontsource/jetbrains-mono": "^5.3.0",
+    "@resvg/resvg-js": "^2.6.2",
+    "@types/node": "^26.6.11",
     "@types/react": "^19.2.0",
     "@types/react-dom": "^19.2.0",
+    "satori": "^0.64.3",
     "typescript": "^5.9.0",
     "vitest": "^4.0.0"
   }

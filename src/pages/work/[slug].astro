@@ -47,8 +47,9 @@ const hasGallery = Boolean(gallery && gallery.length > 0);
 <BaseLayout
   title={`${title} | aquarise`}
   description={tagline}
-  ogImage={gallery?.[0]?.src ?? '/og-card.png'}
+  ogImage={`/og/work/${entry.id}.png`}
   ogType="article"
+  markdownUrl={`/work/${entry.id}.md`}
   jsonLd={buildProjectJsonLd({
     slug: entry.id,
     title,
@@ -58,7 +59,7 @@ const hasGallery = Boolean(gallery && gallery.length > 0);
     stack,
     repo: links?.repo,
     live: links?.live,
-    image: gallery?.[0]?.src,
+    image: `/og/work/${entry.id}.png`,
   })}
   projectTheme={{
     accent: themeProfile.accent,

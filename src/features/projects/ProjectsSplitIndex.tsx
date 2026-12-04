@@ -5,6 +5,7 @@ import { loadMotionFeatures } from '@/lib/motion-features';
 import { ProjectArtwork, type CoverStyle } from '@/components/ui/ProjectArtwork';
 import { soundEngine } from '@/features/audio/sound-engine';
 import { openProjectWithTransition } from '@/lib/navigation';
+import { FILTER_PROJECTS_EVENT } from '@/features/agent/webmcp';
 import { getProjectThemeProfile } from './project-themes';
 
 export interface ProjectSummaryItem {
@@ -60,6 +61,17 @@ export function ProjectsSplitIndex({ projects }: ProjectsSplitIndexProps) {
 
   useEffect(() => {
     setCanHover(window.matchMedia('(hover: hover) and (pointer: fine)').matches);
+  }, []);
+
+  useEffect(() => {
+    const onExternalFilter = (event: Event) => {
+      const detail = (event as CustomEvent<{ category?: string; query?: string }>).detail;
+      if (!detail) return;
+      if (typeof detail.category === 'string') setCategory(detail.category);
+      if (typeof detail.query === 'string') setQuery(detail.query);
+    };
+    window.addEventListener(FILTER_PROJECTS_EVENT, onExternalFilter);
+    return () => window.removeEventListener(FILTER_PROJECTS_EVENT, onExternalFilter);
   }, []);
 
   const filtered = useMemo(() => {

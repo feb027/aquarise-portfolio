@@ -8,6 +8,7 @@ import { PortalArrows, type PageNavContext } from '@/features/navigation/PortalA
 import { ProjectTransitionOverlay } from '@/features/projects/ProjectTransitionOverlay';
 import { CommandPaletteLoader } from '@/features/command/CommandPaletteLoader';
 import { GlobalToaster } from '@/components/ui/GlobalToaster';
+import { WebMcpBridge } from '@/features/agent/WebMcpBridge';
 
 interface ProjectThemeOverride {
   accent: string;
@@ -20,6 +21,7 @@ interface Props {
   description?: string;
   ogImage?: string;
   ogType?: 'website' | 'article' | 'profile';
+  markdownUrl?: string;
   noindex?: boolean;
   jsonLd?: Record<string, unknown>;
   projectTheme?: ProjectThemeOverride;
@@ -33,6 +35,7 @@ const {
   description = PROFILE.bio,
   ogImage = '/og-card.png?v=2',
   ogType = 'website',
+  markdownUrl,
   noindex = false,
   jsonLd,
   projectTheme,
@@ -46,13 +49,38 @@ const canonicalPath = Astro.url.pathname === '/' ? '/' : `${Astro.url.pathname.r
 const canonicalUrl = `${siteBase}${canonicalPath}`;
 const absoluteOgImage = ogImage.startsWith('http') ? ogImage : `${siteBase}${ogImage}`;
 
-const allProjects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
+const [allProjectsRaw, allNotesRaw] = await Promise.all([
+  getCollection('projects'),
+  getCollection('notes'),
+]);
+const allProjects = allProjectsRaw.sort((a, b) => a.data.order - b.data.order);
 const commandProjects = allProjects.map((p) => ({
   slug: p.id,
   title: p.data.title,
   category: p.data.category,
   accent: p.data.theme.accent,
 }));
+const webMcpProjects = allProjects.map((p) => ({
+  slug: p.id,
+  title: p.data.title,
+  tagline: p.data.tagline,
+  year: p.data.year,
+  category: p.data.category,
+  role: p.data.role,
+  featured: p.data.featured,
+  stack: p.data.stack,
+  highlights: p.data.highlights,
+  repo: p.data.links?.repo,
+  live: p.data.links?.live,
+}));
+const webMcpNotes = allNotesRaw
+  .sort((a, b) => b.data.date.getTime() - a.data.date.getTime())
+  .map((n) => ({
+    slug: n.id,
+    title: n.data.title,
+    topic: n.data.topic,
+    summary: n.data.summary,
+  }));
 
 const currentPath = Astro.url.pathname.replace(/\/+$/, '') || '/';
 const bodyStyle = projectTheme
@@ -70,6 +98,7 @@ const bodyStyle = projectTheme
     <link rel="canonical" href={canonicalUrl} />
     <link rel="sitemap" type="application/xml" href="/sitemap.xml" />
     <link rel="alternate" type="text/plain" title="LLMs.txt" href="/llms.txt" />
+    {markdownUrl && <link rel="alternate" type="text/markdown" title="Markdown Twin" href={markdownUrl} />}
     {noindex && <meta name="robots" content="noindex, follow" />}
 
     {/* Open Graph & X/Twitter Cards */}
@@ -95,7 +124,7 @@ const bodyStyle = projectTheme
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=2" />
     <link rel="manifest" href="/site.webmanifest" />
     <link rel="alternate" type="application/rss+xml" title="aquarise Engineering Notes RSS" href="/rss.xml" />
-    <meta name="theme-color" content="#0B121B" />
+    <meta name="theme-color" content="#131417" />
     <title>{title}</title>
     <ClientRouter />
     <script is:inline>
@@ -107,6 +136,8 @@ const bodyStyle = projectTheme
             document.documentElement.dataset.theme = mode;
             const meta = document.querySelector('meta[name="color-scheme"]');
             if (meta) meta.setAttribute('content', mode);
+            const themeColor = document.querySelector('meta[name="theme-color"]');
+            if (themeColor) themeColor.setAttribute('content', mode === 'light' ? '#f4f4f0' : '#131417');
           } catch {}
         };
         apply();
@@ -164,5 +195,6 @@ const bodyStyle = projectTheme
     <ProjectTransitionOverlay client:load transition:persist="project-curtain" />
     <CommandPaletteLoader client:idle transition:persist="global-cmdk" projects={commandProjects} />
     <GlobalToaster client:idle transition:persist="global-toast" />
+    <WebMcpBridge client:idle transition:persist="webmcp-bridge" projects={webMcpProjects} notes={webMcpNotes} />
   </body>
 </html>

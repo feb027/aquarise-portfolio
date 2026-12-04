@@ -145,6 +145,7 @@ export function buildNoteJsonLd(params: {
   date: Date;
   topic: string;
   wordCount: number;
+  image?: string;
 }) {
   const url = `${SITE_URL}/notes/${params.slug}/`;
   const isoDate = params.date.toISOString();
@@ -161,7 +162,7 @@ export function buildNoteJsonLd(params: {
         dateModified: isoDate,
         articleSection: params.topic,
         wordCount: params.wordCount,
-        image: `${SITE_URL}/og-card.png`,
+        image: params.image ? `${SITE_URL}${params.image}` : `${SITE_URL}/og-card.png`,
         author: { '@id': PERSON_ID },
         publisher: { '@id': PERSON_ID },
       },

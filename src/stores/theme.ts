@@ -4,12 +4,21 @@ export type ThemeMode = 'dark' | 'light';
 
 export const $theme = persistentAtom<ThemeMode>('aquarise:theme', 'dark');
 
+export const THEME_COLORS: Record<ThemeMode, string> = {
+  dark: '#131417',
+  light: '#f4f4f0',
+};
+
 export function applyThemeToDom(mode: ThemeMode) {
   if (typeof document === 'undefined') return;
   document.documentElement.dataset.theme = mode;
-  const meta = document.querySelector<HTMLMetaElement>('meta[name="color-scheme"]');
-  if (meta) {
-    meta.content = mode;
+  const colorScheme = document.querySelector<HTMLMetaElement>('meta[name="color-scheme"]');
+  if (colorScheme) {
+    colorScheme.content = mode;
+  }
+  const themeColor = document.querySelector<HTMLMetaElement>('meta[name="theme-color"]');
+  if (themeColor) {
+    themeColor.content = THEME_COLORS[mode];
   }
 }
 

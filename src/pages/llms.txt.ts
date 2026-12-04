@@ -24,6 +24,7 @@ export const GET: APIRoute = async () => {
     `- Resume (Web): ${SITE_URL}/resume/`,
     `- Resume (ATS PDF): ${SITE_URL}/cv-febnawan.pdf`,
     `- Full Context Corpus: ${SITE_URL}/llms-full.txt`,
+    `- Markdown Twins: Append \`.md\` to any \`/work/<slug>\` or \`/notes/<slug>\` URL, or request any page with \`Accept: text/markdown\``,
     `- GitHub: ${PROFILE.links.github}`,
     `- LinkedIn: ${PROFILE.links.linkedin}`,
     `- Location: ${PROFILE.location}`,
@@ -40,18 +41,18 @@ export const GET: APIRoute = async () => {
     '## Flagship Selected Projects',
     ...selected.map(
       (p) =>
-        `- [${p.data.title}](${SITE_URL}/work/${p.id}/) (${p.data.year}, ${p.data.category}): ${p.data.tagline} [Stack: ${p.data.stack.join(', ')}]`
+        `- [${p.data.title}](${SITE_URL}/work/${p.id}.md) ([HTML](${SITE_URL}/work/${p.id}/) · ${p.data.year}, ${p.data.category}): ${p.data.tagline} [Stack: ${p.data.stack.join(', ')}]`
     ),
     '',
     '## Engineering Notes',
     ...notes.map(
-      (n) => `- [${n.data.title}](${SITE_URL}/notes/${n.id}/): ${n.data.summary}`
+      (n) => `- [${n.data.title}](${SITE_URL}/notes/${n.id}.md) ([HTML](${SITE_URL}/notes/${n.id}/)): ${n.data.summary}`
     ),
     '',
     '## Optional Archive Projects',
     ...archive.map(
       (p) =>
-        `- [${p.data.title}](${SITE_URL}/work/${p.id}/) (${p.data.year}): ${p.data.tagline}`
+        `- [${p.data.title}](${SITE_URL}/work/${p.id}.md) ([HTML](${SITE_URL}/work/${p.id}/) · ${p.data.year}): ${p.data.tagline}`
     ),
   ];
 

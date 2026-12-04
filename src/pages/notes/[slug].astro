@@ -34,7 +34,9 @@ const dateLabel = formatDateShort(entry.data.date);
 <BaseLayout
   title={`${entry.data.title} | aquarise`}
   description={entry.data.summary}
+  ogImage={`/og/notes/${entry.id}.png`}
   ogType="article"
+  markdownUrl={`/notes/${entry.id}.md`}
   jsonLd={buildNoteJsonLd({
     slug: entry.id,
     title: entry.data.title,
@@ -42,6 +44,7 @@ const dateLabel = formatDateShort(entry.data.date);
     date: entry.data.date,
     topic: entry.data.topic,
     wordCount,
+    image: `/og/notes/${entry.id}.png`,
   })}
   navContext={{
     kind: 'note',
