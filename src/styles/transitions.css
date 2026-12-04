@@ -1,0 +1,191 @@
+/* Directional View Transitions & Top-Layer Synchronized Curtain (Zero Double-Flash) */
+@media (prefers-reduced-motion: no-preference) {
+  /* Keep our Interlude-style curtain permanently pinned above all ::view-transition snapshots */
+  ::view-transition-group(aquarise-curtain) {
+    z-index: 99999;
+    animation: none !important;
+  }
+
+  ::view-transition-old(aquarise-curtain) {
+    display: none;
+  }
+
+  ::view-transition-new(aquarise-curtain) {
+    animation: none !important;
+  }
+
+  /* When curtain covers the screen, swap DOM instantaneously behind it with ZERO crossfade flash */
+  :root[data-nav-dir="curtain"]::view-transition-group(root),
+  :root[data-nav-dir="curtain"]::view-transition-old(root),
+  :root[data-nav-dir="curtain"]::view-transition-new(root) {
+    animation: none !important;
+  }
+
+  /* Default / soft enter */
+  ::view-transition-old(root) {
+    animation: vt-enter-old 220ms var(--ease-out-quart) both;
+  }
+  ::view-transition-new(root) {
+    animation: vt-enter-new 320ms var(--ease-spring) both;
+  }
+
+  /* Returning back to Deck: smooth retract */
+  :root[data-nav-dir="deck"]::view-transition-old(root) {
+    animation: vt-deck-old 220ms var(--ease-out-quart) both;
+  }
+  :root[data-nav-dir="deck"]::view-transition-new(root) {
+    animation: vt-deck-new 320ms var(--ease-spring) both;
+  }
+
+  /* Side arrow Next -> directional card slide left */
+  :root[data-nav-dir="next"]::view-transition-old(root) {
+    animation: vt-next-old 240ms var(--ease-out-quart) both;
+  }
+  :root[data-nav-dir="next"]::view-transition-new(root) {
+    animation: vt-next-new 340ms var(--ease-spring) both;
+  }
+
+  /* Side arrow <- Prev directional card slide right */
+  :root[data-nav-dir="prev"]::view-transition-old(root) {
+    animation: vt-prev-old 240ms var(--ease-out-quart) both;
+  }
+  :root[data-nav-dir="prev"]::view-transition-new(root) {
+    animation: vt-prev-new 340ms var(--ease-spring) both;
+  }
+}
+
+@keyframes vt-enter-old {
+  from { opacity: 1; transform: scale(1); }
+  to { opacity: 0; transform: scale(1.02); }
+}
+
+@keyframes vt-enter-new {
+  from { opacity: 0; transform: translate3d(0, 14px, 0) scale(0.98); }
+  to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+}
+
+@keyframes vt-deck-old {
+  from { opacity: 1; transform: scale(1); }
+  to { opacity: 0; transform: translate3d(0, 14px, 0) scale(0.96); }
+}
+
+@keyframes vt-deck-new {
+  from { opacity: 0; transform: scale(1.03); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+@keyframes vt-next-old {
+  from { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+  to { opacity: 0; transform: translate3d(-44px, 0, 0) scale(0.975); }
+}
+
+@keyframes vt-next-new {
+  from { opacity: 0; transform: translate3d(52px, 0, 0) scale(0.985); }
+  to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+}
+
+@keyframes vt-prev-old {
+  from { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+  to { opacity: 0; transform: translate3d(44px, 0, 0) scale(0.975); }
+}
+
+@keyframes vt-prev-new {
+  from { opacity: 0; transform: translate3d(-52px, 0, 0) scale(0.985); }
+  to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+}
+
+/* Per-project curtain motif animations */
+@keyframes curtain-bar-pulse {
+  0%, 100% { transform: scaleY(0.28); }
+  50% { transform: scaleY(1); }
+}
+
+@keyframes curtain-ring-expand {
+  0% { transform: scale(0.6); opacity: 0.7; }
+  100% { transform: scale(1.85); opacity: 0; }
+}
+
+@keyframes curtain-shutter-lock {
+  0% { transform: scale(1.24); opacity: 0.4; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+@keyframes curtain-scan-sweep {
+  from { transform: translateY(-48px); }
+  to { transform: translateY(48px); }
+}
+
+@keyframes curtain-blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.15; }
+}
+
+@keyframes curtain-midi-fall {
+  0% { transform: translateY(-56px); opacity: 0; }
+  20% { opacity: 0.9; }
+  85% { opacity: 0.9; }
+  100% { transform: translateY(130px); opacity: 0; }
+}
+
+@keyframes curtain-ecg-draw {
+  from { stroke-dashoffset: 340; }
+  to { stroke-dashoffset: 0; }
+}
+
+@keyframes curtain-spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes curtain-deck-collapse {
+  0% {
+    transform: translateX(0px) rotate(0deg) scale(0.86);
+    opacity: 0.35;
+  }
+  45% {
+    transform: translateX(var(--fan-x, 0px)) rotate(var(--fan-deg, 0deg)) translateY(-6px) scale(1.04);
+    opacity: 1;
+  }
+  100% {
+    transform: translateX(calc(var(--fan-x, 0px) * 0.45)) rotate(calc(var(--fan-deg, 0deg) * 0.45)) translateY(0px) scale(0.98);
+    opacity: 1;
+  }
+}
+
+@keyframes curtain-arrow-next {
+  0% {
+    transform: translateX(-8px);
+    opacity: 0.25;
+  }
+  55% {
+    transform: translateX(4px);
+    opacity: 1;
+  }
+  100% {
+    transform: translateX(0px);
+    opacity: 0.95;
+  }
+}
+
+@keyframes curtain-arrow-prev {
+  0% {
+    transform: translateX(8px);
+    opacity: 0.25;
+  }
+  55% {
+    transform: translateX(-4px);
+    opacity: 1;
+  }
+  100% {
+    transform: translateX(0px);
+    opacity: 0.95;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+}

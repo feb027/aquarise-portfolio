@@ -1,0 +1,25 @@
+---
+title: "IgnitionCoilSimulator-S3"
+tagline: "Dual-core ESP32-S3 automotive ignition coil bench tester with 9 peripheral modes and flicker-free ILI9341 dirty-redraw telemetry."
+year: 2026
+category: "hardware"
+role: "Embedded Systems Engineer"
+featured: false
+order: 15
+stack: ["C++", "ESP32-S3", "Dual-Core FreeRTOS", "ILI9341 SPI 320x240"]
+status: "shipped"
+links:
+  repo: "https://github.com/feb027/IgnitionCoilSimulator-S3"
+theme:
+  accent: "#23A9FA"
+  accentFg: "#07131D"
+  surfaceTint: "rgba(35, 169, 250, 0.13)"
+  mood: "tactical"
+coverStyle: "signal"
+highlights:
+  - "Dual-core FreeRTOS isolates high-precision pulse generation from TFT UI rendering"
+  - "9 automotive peripheral test modes for ignition coils and actuator diagnostics"
+  - "Partial dirty-redraw renderer keeps the 320x240 SPI display crisp and flicker-free"
+---
+
+Separates deterministic ignition timing on Core 0 from a flicker-free ILI9341 telemetry display on Core 1 for reliable workshop coil testing.

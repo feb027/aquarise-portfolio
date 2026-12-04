@@ -1,0 +1,31 @@
+---
+title: "YOLO26 INT8 Edge Vision"
+tagline: "Final-year Informatics thesis evaluating CPU-only NNCF INT8 quantization of YOLO26 across detection, tracking stability, and people counting."
+year: 2026
+category: "ai"
+role: "Lead Researcher"
+featured: true
+order: 5
+stack: ["Python 3.11", "YOLO26", "OpenVINO 2026", "NNCF INT8", "ONNX Runtime", "ByteTrack", "BoT-SORT"]
+status: "research"
+links:
+  repo: "https://github.com/feb027/skripsi-eksperimen"
+theme:
+  accent: "#0EA5E9"
+  accentFg: "#07131D"
+  surfaceTint: "rgba(14, 165, 233, 0.13)"
+  mood: "tactical"
+coverStyle: "split-frame"
+highlights:
+  - "102/104 CPU-only benchmark scenarios completed on Intel i5-12400F with GPU disabled"
+  - "YOLO26n INT8 reaches 59.98 FPS (1.67x speedup, 3.31 MB) with only -0.47 mAP drop"
+  - "Best real-time accuracy: YOLO26s INT8 @ 480px + BoT-SORT (47.47 FPS, 81.27% RT Event F1)"
+  - "Uncovered the Error Cancellation Paradox proving Event F1 is essential beyond MAE"
+gallery:
+  - src: "/images/projects/yolo26-mot20.webp"
+    caption: "MOT20-01 dense crowd benchmark frame used for frozen-detection CPU evaluation."
+  - src: "/images/projects/yolo26-mot20-crowd.webp"
+    caption: "Heavy occlusion frame demonstrating why Event F1 catches false cancellations."
+---
+
+Investigates whether NMS-free YOLO26 quantized to INT8 via OpenVINO NNCF sustains real-time people counting on modest CPUs without silently breaking tracking or virtual-line counts. Switch models in the live simulator above to inspect the Error Cancellation Paradox.

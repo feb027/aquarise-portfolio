@@ -1,0 +1,27 @@
+# Dependencies & build output
+node_modules/
+dist/
+.astro/
+.pnpm-store/
+
+# Local environment & logs
+.env
+.env.*
+*.log
+npm-debug.log*
+pnpm-debug.log*
+
+# LaTeX build artifacts (keep .tex source & public/cv-febnawan.pdf)
+cv/*.aux
+cv/*.log
+cv/*.out
+cv/*.fls
+cv/*.fdb_latexmk
+cv/*.synctex.gz
+cv/*.pdf
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

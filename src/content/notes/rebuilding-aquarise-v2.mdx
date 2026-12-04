@@ -1,0 +1,14 @@
+---
+title: "Why I rebuilt aquarise.my.id around a 5-portal deck"
+date: 2026-12-02
+topic: "Design Engineering"
+summary: "Dropping preloaders, heavy playground loops, and top navbars in favor of Astro 7 islands and tactile card physics."
+---
+
+My previous portfolio felt clean enough to avoid generic templates, yet it still lagged on integrated graphics and followed the same scroll-timeline script as thousands of other developer sites.
+
+## What changed
+
+1. **Zero preloader:** Visitors land directly on the interactive 5-portal fanned deck with zero loading bar blocking the screen.
+2. **Astro 7 + modular islands:** Static content ships zero JavaScript, while interactive features (card deck physics, persistent bottom dock, lazy command palette, and Lab modules) hydrate independently and coordinate through Nano Stores.
+3. **One budget for low-end laptops:** No full-screen WebGL shaders on the landing page, no `backdrop-filter` over animating canvases, and `requestAnimationFrame` loops pause automatically when idle.

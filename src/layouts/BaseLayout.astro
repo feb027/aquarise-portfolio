@@ -1,0 +1,168 @@
+---
+import { ClientRouter } from 'astro:transitions';
+import { getCollection } from 'astro:content';
+import '@/styles/global.css';
+import { PROFILE } from '@/data/profile';
+import { CornerControls } from '@/components/ui/CornerControls';
+import { PortalArrows, type PageNavContext } from '@/features/navigation/PortalArrows';
+import { ProjectTransitionOverlay } from '@/features/projects/ProjectTransitionOverlay';
+import { CommandPaletteLoader } from '@/features/command/CommandPaletteLoader';
+import { GlobalToaster } from '@/components/ui/GlobalToaster';
+
+interface ProjectThemeOverride {
+  accent: string;
+  accentFg: string;
+  surfaceTint: string;
+}
+
+interface Props {
+  title?: string;
+  description?: string;
+  ogImage?: string;
+  ogType?: 'website' | 'article' | 'profile';
+  noindex?: boolean;
+  jsonLd?: Record<string, unknown>;
+  projectTheme?: ProjectThemeOverride;
+  navContext?: PageNavContext;
+  fullHeight?: boolean;
+  fullscreenCanvas?: boolean;
+}
+
+const {
+  title = `${PROFILE.handle} | ${PROFILE.shortName}`,
+  description = PROFILE.bio,
+  ogImage = '/og-card.png?v=2',
+  ogType = 'website',
+  noindex = false,
+  jsonLd,
+  projectTheme,
+  navContext,
+  fullHeight = false,
+  fullscreenCanvas = false,
+} = Astro.props;
+
+const siteBase = Astro.site?.toString().replace(/\/+$/, '') || 'https://febnawanfr.my.id';
+const canonicalPath = Astro.url.pathname === '/' ? '/' : `${Astro.url.pathname.replace(/\/+$/, '')}/`;
+const canonicalUrl = `${siteBase}${canonicalPath}`;
+const absoluteOgImage = ogImage.startsWith('http') ? ogImage : `${siteBase}${ogImage}`;
+
+const allProjects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
+const commandProjects = allProjects.map((p) => ({
+  slug: p.id,
+  title: p.data.title,
+  category: p.data.category,
+  accent: p.data.theme.accent,
+}));
+
+const currentPath = Astro.url.pathname.replace(/\/+$/, '') || '/';
+const bodyStyle = projectTheme
+  ? `--project-accent: ${projectTheme.accent}; --project-accent-fg: ${projectTheme.accentFg}; --project-tint: ${projectTheme.surfaceTint};`
+  : undefined;
+---
+
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonicalUrl} />
+    <link rel="sitemap" type="application/xml" href="/sitemap.xml" />
+    <link rel="alternate" type="text/plain" title="LLMs.txt" href="/llms.txt" />
+    {noindex && <meta name="robots" content="noindex, follow" />}
+
+    {/* Open Graph & X/Twitter Cards */}
+    <meta property="og:type" content={ogType} />
+    <meta property="og:site_name" content="aquarise | Febnawan Fatur Rochman" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:image" content={absoluteOgImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:locale" content="en_US" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={absoluteOgImage} />
+
+    {jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
+
+    <link rel="icon" href="/favicon.ico?v=2" sizes="any" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=2" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png?v=2" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=2" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <link rel="alternate" type="application/rss+xml" title="aquarise Engineering Notes RSS" href="/rss.xml" />
+    <meta name="theme-color" content="#0B121B" />
+    <title>{title}</title>
+    <ClientRouter />
+    <script is:inline>
+      (() => {
+        const apply = () => {
+          try {
+            const saved = localStorage.getItem('aquarise:theme');
+            const mode = saved === 'light' ? 'light' : 'dark';
+            document.documentElement.dataset.theme = mode;
+            const meta = document.querySelector('meta[name="color-scheme"]');
+            if (meta) meta.setAttribute('content', mode);
+          } catch {}
+        };
+        apply();
+        document.addEventListener('astro:after-swap', apply);
+      })();
+    </script>
+  </head>
+  <body class="studio-grain relative min-h-[100dvh] bg-[var(--bg-canvas)] text-[var(--fg-primary)]" style={bodyStyle}>
+    <a
+      href="#main-content"
+      class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[99999] focus:rounded-full focus:bg-[var(--accent)] focus:px-4 focus:py-2 focus:meta-sm focus:font-medium focus:text-[var(--accent-fg)]"
+    >
+      Skip to content
+    </a>
+    {projectTheme && <div class="project-ambient-wash" aria-hidden="true" />}
+
+    {navContext && (
+      <script id="aquarise-nav-context" type="application/json" set:html={JSON.stringify(navContext)} />
+    )}
+
+    <!-- Corner-only top anchors with subtle scroll-fade scrim to prevent mobile text collision -->
+    <header class="pointer-events-none fixed inset-x-0 top-0 z-30 flex items-center justify-between bg-gradient-to-b from-[var(--bg-canvas)] via-[var(--bg-canvas)]/80 to-transparent px-5 pt-4 pb-6 sm:px-8 sm:pt-5">
+      <a
+        id="aquarise-home-link"
+        href="/"
+        data-astro-prefetch
+        class={`pointer-events-auto items-center gap-2 rounded-full py-1 text-[17px] font-semibold tracking-[-0.03em] text-[var(--fg-primary)] transition-opacity duration-150 hover:opacity-80 ${
+          currentPath === '/' ? 'inline-flex' : 'hidden sm:inline-flex'
+        }`}
+        aria-label="aquarise home"
+      >
+        <span class="h-2 w-2 rounded-full bg-[var(--project-accent)]" aria-hidden="true" />
+        <span>{PROFILE.handle}</span>
+      </a>
+
+      <div class="pointer-events-auto ml-auto">
+        <CornerControls client:load transition:persist="corner-controls" />
+      </div>
+    </header>
+
+    <main
+      id="main-content"
+      class={
+        fullscreenCanvas
+          ? 'relative z-10 h-[100dvh] w-full overflow-hidden'
+          : fullHeight
+            ? 'relative z-10 flex min-h-[100dvh] w-full flex-col items-center justify-center overflow-x-clip px-4 pt-16 pb-8 sm:px-6'
+            : 'relative z-10 mx-auto w-full max-w-[1040px] overflow-x-clip px-5 pt-24 pb-10 sm:px-8 sm:pt-28'
+      }
+    >
+      <slot />
+    </main>
+
+    <PortalArrows client:load transition:persist="portal-arrows" initialPath={currentPath} />
+    <ProjectTransitionOverlay client:load transition:persist="project-curtain" />
+    <CommandPaletteLoader client:idle transition:persist="global-cmdk" projects={commandProjects} />
+    <GlobalToaster client:idle transition:persist="global-toast" />
+  </body>
+</html>

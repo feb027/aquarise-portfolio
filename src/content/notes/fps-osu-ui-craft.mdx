@@ -1,0 +1,10 @@
+---
+title: "What FPS & osu! UI taught me about web responsiveness"
+date: 2026-11-24
+topic: "Interaction Craft"
+summary: "Frame pacing, instant pointer-down feedback, and crisp audio confirmation matter more than flashy transitions."
+---
+
+Spend enough hours in Counter-Strike 2, Valorant, Destiny 2, and osu!, and you become acutely sensitive to input delay. A 50ms hitch or a button that only reacts on mouse-up immediately feels muddy.
+
+Applying the same mindset to web interfaces means responding on pointer-down, keeping motion strictly on the GPU compositor (`transform` and `opacity`), pairing transitions with ultra-short procedural audio ticks, and letting keyboard shortcuts move just as fast as the mouse.

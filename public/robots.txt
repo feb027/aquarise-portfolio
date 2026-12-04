@@ -1,0 +1,33 @@
+User-agent: *
+Allow: /
+
+# Explicitly welcome AI search & agent crawlers (GEO / AEO 2026)
+User-agent: GPTBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Claude-User
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Perplexity-User
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: Applebot-Extended
+Allow: /
+
+Sitemap: https://febnawanfr.my.id/sitemap.xml
+# Machine-readable LLM index: https://febnawanfr.my.id/llms.txt

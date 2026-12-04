@@ -1,0 +1,173 @@
+/* Tactile matte studio grain & low-cost active-card specular glare */
+.studio-grain::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  opacity: 0.032;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.78' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
+  background-size: 200px 200px;
+}
+
+.dock-glass {
+  background-color: var(--bg-dock);
+  backdrop-filter: saturate(160%) blur(10px);
+  -webkit-backdrop-filter: saturate(160%) blur(10px);
+  box-shadow: var(--shadow-dock);
+}
+
+.active-card-glare {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  opacity: 0;
+  transition: opacity 220ms var(--ease-out-quart);
+  background: radial-gradient(
+    360px circle at var(--glare-x, 50%) var(--glare-y, 35%),
+    rgba(255, 255, 255, 0.22),
+    transparent 65%
+  );
+}
+
+:root[data-theme="light"] .active-card-glare {
+  background: radial-gradient(
+    360px circle at var(--glare-x, 50%) var(--glare-y, 35%),
+    rgba(255, 255, 255, 0.14),
+    transparent 65%
+  );
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .deck-card-active:hover .active-card-glare {
+    opacity: 1;
+  }
+
+  .card-tilt-inner {
+    transform: perspective(900px) rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg));
+    transition: transform 180ms var(--ease-out-quart);
+    will-change: transform;
+  }
+}
+
+.project-ambient-wash {
+  position: fixed;
+  inset: 0 0 auto 0;
+  height: 52vh;
+  pointer-events: none;
+  z-index: 0;
+  background: radial-gradient(
+    78% 100% at 50% 0%,
+    var(--project-tint),
+    transparent 78%
+  );
+  transition: opacity 320ms var(--ease-out-quart);
+}
+
+/* Full-Page Bespoke Project World Backdrops (pure CSS, 0 KB assets, 60fps) */
+.project-world-backdrop {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.22;
+}
+
+.project-world-backdrop[data-world="blueprint"] {
+  background-image:
+    linear-gradient(to right, rgba(35, 169, 250, 0.14) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(35, 169, 250, 0.14) 1px, transparent 1px);
+  background-size: 36px 36px;
+}
+
+.project-world-backdrop[data-world="bbox"],
+.project-world-backdrop[data-world="rec"] {
+  background-image: radial-gradient(rgba(35, 169, 250, 0.28) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+.project-world-backdrop[data-world="waveform"] {
+  background-image: repeating-linear-gradient(
+    to right,
+    transparent 0px,
+    transparent 46px,
+    rgba(4, 154, 244, 0.09) 46px,
+    rgba(4, 154, 244, 0.09) 47px
+  );
+}
+
+.project-world-backdrop[data-world="midi"] {
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0px,
+    transparent 26px,
+    rgba(56, 189, 248, 0.11) 26px,
+    rgba(56, 189, 248, 0.11) 27px
+  );
+}
+
+.project-world-backdrop[data-world="ecg"] {
+  background-image:
+    linear-gradient(to right, rgba(6, 182, 212, 0.12) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(6, 182, 212, 0.12) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+.project-world-backdrop[data-world="iris"] {
+  background-image: radial-gradient(
+    circle at 80% 18%,
+    rgba(59, 130, 246, 0.2),
+    transparent 44%
+  );
+  opacity: 0.75;
+}
+
+.project-world-backdrop[data-world="diagnostic"],
+.project-world-backdrop[data-world="etl"],
+.project-world-backdrop[data-world="carprice"] {
+  background-image: repeating-linear-gradient(
+    to right,
+    transparent 0px,
+    transparent 120px,
+    rgba(4, 132, 209, 0.11) 120px,
+    rgba(4, 132, 209, 0.11) 121px
+  );
+}
+
+.project-world-backdrop[data-world="aquarium"],
+.project-world-backdrop[data-world="watermelon"],
+.project-world-backdrop[data-world="thermal"] {
+  background-image: radial-gradient(
+    circle at 76% 14%,
+    rgba(6, 182, 212, 0.16),
+    transparent 46%
+  );
+  opacity: 0.72;
+}
+
+.project-world-backdrop[data-world="dfs"],
+.project-world-backdrop[data-world="ids"],
+.project-world-backdrop[data-world="sarcasm"],
+.project-world-backdrop[data-world="oscillator"],
+.project-world-backdrop[data-world="algorithm"] {
+  background-image: radial-gradient(rgba(35, 169, 250, 0.22) 1px, transparent 1px);
+  background-size: 36px 36px;
+}
+
+.below-fold-section {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 720px;
+}
+
+.btn-tactile {
+  transition:
+    transform 120ms var(--ease-out-quart),
+    background-color 160ms var(--ease-out-quart),
+    border-color 160ms var(--ease-out-quart),
+    color 160ms var(--ease-out-quart);
+}
+
+.btn-tactile:active {
+  transform: scale(0.97);
+}

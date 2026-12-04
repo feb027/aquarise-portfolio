@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="292" height="148" viewBox="0 0 292 148" fill="none">
+  <rect x="0.75" y="0.75" width="290.5" height="146.5" rx="14" fill="#FFFFFF" stroke="#DCDCE0" stroke-width="1.1"/>
+  <text x="20" y="30" fill="#0484D1" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="11" font-weight="600">02 · FOLEY</text>
+  <text x="20" y="56" fill="#131417" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, sans-serif" font-size="16" font-weight="700">Procedural Web Audio</text>
+  <text x="20" y="80" fill="#5C6472" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, sans-serif" font-size="12.5">Cardstock flicks, deck gather,</text>
+  <text x="20" y="98" fill="#5C6472" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, sans-serif" font-size="12.5">& 17 SVG-synced transition sounds.</text>
+  <line x1="20" y1="116" x2="272" y2="116" stroke="#DCDCE0" stroke-width="1"/>
+  <text x="20" y="134" fill="#131417" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="11">0 KB external MP3s</text>
+</svg>

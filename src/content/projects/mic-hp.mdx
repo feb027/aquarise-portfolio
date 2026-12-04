@@ -1,0 +1,26 @@
+---
+title: "Mic-HP"
+tagline: "Ultra-low latency (~2 to 10 ms) virtual studio microphone and dual-route soundboard turning an Android phone into a Windows 11 PC mic."
+year: 2026
+category: "systems"
+role: "Systems & Audio Engineer"
+featured: true
+order: 1
+stack: ["Rust", "WASAPI", "RNNoise AI", "Ratatui", "Kotlin", "Jetpack Compose"]
+status: "active"
+links:
+  repo: "https://github.com/feb027/mic-hp"
+theme:
+  accent: "#049AF4"
+  accentFg: "#07131D"
+  surfaceTint: "rgba(4, 154, 244, 0.14)"
+  mood: "tactical"
+coverStyle: "waveform"
+highlights:
+  - "12-byte binary protocol over USB ADB (~2 ms) or Wi-Fi UDP (~5 to 10 ms)"
+  - "5-stage Rust broadcast DSP: 80 Hz HPF, RNNoise AI, Noise Gate, Typing Mode, Soft Limiter"
+  - "Dual-route soundboard [1-9] mixes into Discord/games with echo-free headset preview"
+  - "Ratatui live terminal UI backed by lock-free ringbuf streaming"
+---
+
+Repurposes an Android smartphone into a zero-bloat PC studio mic for Discord, OBS, and FPS comms. Try toggling the 5-stage Rust DSP modules and soundboard pads above, or inspect the full source and protocol spec on GitHub.

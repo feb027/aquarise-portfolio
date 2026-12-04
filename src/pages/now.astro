@@ -1,0 +1,25 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { PROFILE } from '@/data/profile';
+import { formatDateShort } from '@/lib/utils';
+import { NowStream, type NoteRowItem } from '@/features/now/NowStream';
+
+const rawNotes = (await getCollection('notes')).sort(
+  (a, b) => b.data.date.getTime() - a.data.date.getTime()
+);
+
+const notes: NoteRowItem[] = rawNotes.map((entry) => ({
+  slug: entry.id,
+  title: entry.data.title,
+  topic: entry.data.topic,
+  summary: entry.data.summary,
+  dateLabel: formatDateShort(entry.data.date),
+}));
+---
+
+<BaseLayout title="Now & Notes | aquarise" description="Active focus tracks and short engineering notes by Febnawan.">
+  <section transition:name="portal-now">
+    <NowStream client:load updated={PROFILE.now.updated} notes={notes} />
+  </section>
+</BaseLayout>

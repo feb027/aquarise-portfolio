@@ -1,0 +1,157 @@
+@import "tailwindcss";
+@import "@fontsource-variable/instrument-sans";
+@import "@fontsource-variable/jetbrains-mono";
+@import "./tokens.css";
+@import "./surfaces.css";
+@import "./transitions.css";
+
+@layer base {
+  html {
+    background-color: var(--bg-canvas);
+    color: var(--fg-primary);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    font-optical-sizing: auto;
+    text-rendering: optimizeLegibility;
+    scroll-behavior: smooth;
+    overflow-x: clip;
+    max-width: 100%;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100dvh;
+    width: 100%;
+    max-width: 100%;
+    background-color: var(--bg-canvas);
+    color: var(--fg-primary);
+    font-size: var(--text-body);
+    line-height: 1.6;
+    overflow-x: clip;
+  }
+
+  ::selection {
+    background-color: var(--project-accent);
+    color: var(--project-accent-fg);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--project-accent);
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+}
+
+.font-mono-tech {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.hero-display {
+  font-size: clamp(2rem, 4.4vw, 3.45rem);
+  font-weight: 600;
+  letter-spacing: -0.035em;
+  line-height: 1.08;
+}
+
+.page-heading {
+  font-size: var(--text-heading);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+}
+
+.body-copy {
+  font-size: var(--text-body);
+  line-height: 1.6;
+  max-width: 65ch;
+}
+
+.meta-sm {
+  font-size: var(--text-sm);
+  line-height: 1.45;
+}
+
+/* Prose styling for MDX project case studies & notes */
+.mdx-prose h2 {
+  font-size: var(--text-heading);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  margin-top: 2.25rem;
+  margin-bottom: 0.75rem;
+  color: var(--fg-primary);
+}
+
+.mdx-prose p,
+.mdx-prose li {
+  font-size: var(--text-body);
+  line-height: 1.68;
+  color: var(--fg-secondary);
+  max-width: 65ch;
+}
+
+.mdx-prose p + p {
+  margin-top: 1rem;
+}
+
+.mdx-prose ul {
+  margin-top: 0.75rem;
+  margin-bottom: 1.25rem;
+  padding-left: 1.25rem;
+  list-style-type: disc;
+}
+
+.mdx-prose li + li {
+  margin-top: 0.4rem;
+}
+
+.mdx-prose strong {
+  color: var(--fg-primary);
+  font-weight: 600;
+}
+
+.mdx-prose code {
+  font-family: var(--font-mono);
+  font-size: 0.875em;
+  padding: 0.12rem 0.38rem;
+  border-radius: 6px;
+  background-color: var(--bg-surface-elevated);
+  color: var(--fg-primary);
+}
+
+/* 2026 Editorial Note Monograph styling */
+.mdx-editorial > p:first-of-type {
+  font-size: 1.08rem;
+  line-height: 1.72;
+  color: var(--fg-primary);
+}
+
+.mdx-editorial[data-scale="relaxed"] p,
+.mdx-editorial[data-scale="relaxed"] li {
+  font-size: 1.08rem;
+  line-height: 1.82;
+}
+
+.mdx-editorial blockquote {
+  margin: 1.75rem 0;
+  border-left: 2px solid var(--accent-bright);
+  padding-left: 1.15rem;
+  color: var(--fg-primary);
+  font-style: italic;
+}
+
+.mdx-editorial h2 {
+  scroll-margin-top: 6rem;
+  border-top: 1px solid var(--border-hairline);
+  padding-top: 1.5rem;
+}

@@ -1,0 +1,35 @@
+---
+title: "Multitech Service Hub"
+tagline: "End-to-end automotive ECU and industrial module service tracker separating anonymous customer queues from a JWT-guarded admin portal."
+year: 2026
+category: "web"
+role: "Lead Full-Stack Engineer"
+featured: true
+order: 2
+stack: ["Next.js 15", "React 19", "TypeScript", "Prisma 6", "PostgreSQL 18", "JWT"]
+status: "shipped"
+links:
+  repo: "https://github.com/feb027/Capstone_Multitech"
+theme:
+  accent: "#0484D1"
+  accentFg: "#FFFFFF"
+  surfaceTint: "rgba(4, 132, 209, 0.14)"
+  mood: "editorial"
+coverStyle: "grid"
+highlights:
+  - "Anonymous public queue (/) + lightweight 2FA (/cek/[code] + last 4 WA digits)"
+  - "9-stage validated state machine (BR-03), auto billing lock (BR-07), and warranty claims (BR-08)"
+  - "HTML5 Canvas image compression (<= 2 MB) with isPublic photo isolation"
+  - "Minimal Hairline A4 print receipts, safe CSV exports, and 8/8 business-rule tests passing"
+gallery:
+  - src: "/images/projects/multitech-queue.webp"
+    caption: "Public service queue portal with live unit statuses and quick service-code lookup."
+  - src: "/images/projects/multitech-admin.webp"
+    caption: "Admin operational dashboard tracking active ECU units, KPI counters, and overdue follow-ups."
+  - src: "/images/projects/multitech-detail.webp"
+    caption: "Customer service detail view with intake metadata, ECU warranty status, and PDF receipt action."
+  - src: "/images/projects/multitech-progress.webp"
+    caption: "6-stage repair progress stepper with bench-test logs and itemized billing breakdown."
+---
+
+Built for CV Multitech Tasikmalaya as an UNSIL Capstone monolith on Next.js 15, Prisma 6, and PostgreSQL 18. Click through the `BR-03` pipeline above to see cost locking and the Minimal Hairline receipt react in real time.

@@ -1,0 +1,93 @@
+---
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { formatDateShort } from '@/lib/utils';
+import { NoteReaderRail } from '@/features/notes/NoteReader';
+import { NoteMechanismHeader } from '@/features/notes/NoteMechanismHeader';
+import { buildNoteJsonLd } from '@/lib/seo-schema';
+
+export async function getStaticPaths() {
+  const entries = (await getCollection('notes')).sort(
+    (a, b) => b.data.date.getTime() - a.data.date.getTime()
+  );
+  return entries.map((entry, idx) => {
+    const prev = entries[(idx - 1 + entries.length) % entries.length];
+    const next = entries[(idx + 1) % entries.length];
+    return {
+      params: { slug: entry.id },
+      props: {
+        entry,
+        prevNote: prev ? { href: `/notes/${prev.id}`, label: prev.data.title } : undefined,
+        nextNote: next ? { href: `/notes/${next.id}`, label: next.data.title } : undefined,
+      },
+    };
+  });
+}
+
+const { entry, prevNote, nextNote } = Astro.props;
+const { Content } = await render(entry);
+const wordCount = (entry.body ?? '').trim().split(/\s+/).filter(Boolean).length;
+const readingMinutes = Math.max(1, Math.round(wordCount / 210));
+const dateLabel = formatDateShort(entry.data.date);
+---
+
+<BaseLayout
+  title={`${entry.data.title} | aquarise`}
+  description={entry.data.summary}
+  ogType="article"
+  jsonLd={buildNoteJsonLd({
+    slug: entry.id,
+    title: entry.data.title,
+    summary: entry.data.summary,
+    date: entry.data.date,
+    topic: entry.data.topic,
+    wordCount,
+  })}
+  navContext={{
+    kind: 'note',
+    backHref: '/now',
+    backLabel: 'Now & Notes',
+    prev: prevNote,
+    next: nextNote,
+  }}
+>
+  <article class="space-y-12">
+    <!-- Asymmetric Editorial Masthead — zero boxed card cage -->
+    <header class="space-y-5 border-b border-[var(--border-hairline)] pb-10">
+      <div class="flex flex-wrap items-center gap-3 font-mono-tech text-[12px] tracking-[0.06em] uppercase text-[var(--accent-bright)]">
+        <span>{entry.data.topic}</span>
+        <span class="text-[var(--fg-muted)]">·</span>
+        <span class="tabular-nums text-[var(--fg-secondary)]">{dateLabel}</span>
+        <span class="text-[var(--fg-muted)]">·</span>
+        <span class="tabular-nums text-[var(--fg-secondary)]">{readingMinutes} min read</span>
+      </div>
+
+      <h1 class="hero-display max-w-[20ch] text-[var(--fg-primary)]">
+        {entry.data.title}
+      </h1>
+
+      <p class="max-w-[60ch] border-l-2 border-[var(--accent)] pl-4 text-[17px] leading-relaxed text-[var(--fg-secondary)]">
+        {entry.data.summary}
+      </p>
+
+      <NoteMechanismHeader client:load slug={entry.id} />
+    </header>
+
+    <!-- 2026 Monograph Two-Column Grid: Sticky Marginalia Left + Open Essay Right -->
+    <div class="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-12">
+      <div class="lg:col-span-3">
+        <NoteReaderRail
+          client:load
+          slug={entry.id}
+          readingMinutes={readingMinutes}
+          topic={entry.data.topic}
+          dateLabel={dateLabel}
+        />
+      </div>
+
+      <div id="note-editorial-body" class="mdx-prose mdx-editorial lg:col-span-9">
+        <Content />
+      </div>
+    </div>
+  </article>
+</BaseLayout>

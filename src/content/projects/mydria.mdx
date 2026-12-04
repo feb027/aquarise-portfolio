@@ -1,0 +1,34 @@
+---
+title: "Mydria"
+tagline: "Diabetic retinopathy screening prototype powered by ConvNeXt-V2-Tiny ONNX, leakage-free pHash auditing, and Grad-CAM++ explanations."
+year: 2026
+category: "ai"
+role: "ML & Frontend Engineer"
+featured: true
+order: 4
+stack: ["Python", "PyTorch", "ConvNeXt-V2", "ONNX Runtime", "FastAPI", "React 19", "Tailwind v4"]
+status: "shipped"
+links:
+  live: "https://visikom.febnawanfr.my.id"
+  repo: "https://github.com/feb027/Visikom-UAS"
+theme:
+  accent: "#3B82F6"
+  accentFg: "#FFFFFF"
+  surfaceTint: "rgba(59, 130, 246, 0.13)"
+  mood: "clinical"
+coverStyle: "split-frame"
+highlights:
+  - "Held-out QWK 0.9228 and Referable AUROC 0.9864 on APTOS 2019 (3,662 fundus images)"
+  - "Leakage-free cluster splitting via circular ROI pHash/dHash + Union-Find deduplication"
+  - "OpenCV quality gate rejects blurry or non-fundus photos (Laplacian < 25.0, ROI < 15%)"
+  - "Dual-output ONNX exports ordinal prediction + 12x12 Grad-CAM++ into a Braun Paper/Graphite UI"
+gallery:
+  - src: "/images/projects/mydria-screen-dark.webp"
+    caption: "Mydria Braun Graphite dark interface with split Raw vs Grad-CAM++ comparator."
+  - src: "/images/projects/mydria-laplacian.webp"
+    caption: "Interactive Laplacian sharpness & OpenCV quality gate threshold modal."
+  - src: "/images/projects/mydria-ablation.webp"
+    caption: "Experiment comparison tab reading E1-E4 Kaggle T4 ablation artifacts."
+---
+
+Academic computer vision prototype unifying leakage-free dataset auditing, 4-stage ablation, dual-output ONNX inference, and a Braun-inspired React interface. *(Research prototype, not clinical diagnosis.)*

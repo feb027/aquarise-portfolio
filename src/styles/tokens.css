@@ -1,0 +1,84 @@
+/* Design tokens synced with DESIGN.md — Dual Theme (Studio Dark default + Paper Light) */
+:root,
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg-canvas: #131417;
+  --bg-surface: #1b1d22;
+  --bg-surface-elevated: #22252c;
+  --bg-active-card: #f8f8f6;
+  --bg-dock: rgba(24, 26, 32, 0.86);
+
+  --fg-primary: #f4f4f2;
+  --fg-secondary: #a1a1aa;
+  --fg-muted: #8a8f9b;
+  --fg-on-active-card: #141518;
+  --fg-on-active-card-muted: #525660;
+
+  --border-hairline: rgba(255, 255, 255, 0.09);
+  --border-strong: rgba(255, 255, 255, 0.17);
+  --border-active-card: rgba(20, 21, 24, 0.1);
+
+  --accent: #049af4;
+  --accent-bright: #23a9fa;
+  --accent-deep: #0484d1;
+  --accent-fg: #07131d;
+  --accent-soft: rgba(4, 154, 244, 0.15);
+
+  /* Overridden dynamically on /work/[slug] and /projects preview */
+  --project-accent: var(--accent);
+  --project-accent-fg: var(--accent-fg);
+  --project-tint: rgba(4, 154, 244, 0.11);
+
+  --shadow-panel: 0 1px 3px rgba(0, 0, 0, 0.25), 0 18px 42px rgba(0, 0, 0, 0.36);
+  --shadow-dock: 0 4px 14px rgba(0, 0, 0, 0.3), 0 20px 54px rgba(0, 0, 0, 0.45);
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+  --bg-canvas: #f4f4f0;
+  --bg-surface: #ffffff;
+  --bg-surface-elevated: #eaeae4;
+  --bg-active-card: #141518;
+  --bg-dock: rgba(255, 255, 255, 0.88);
+
+  --fg-primary: #141518;
+  --fg-secondary: #525660;
+  --fg-muted: #666b75;
+  --fg-on-active-card: #f4f4f2;
+  --fg-on-active-card-muted: #a1a1aa;
+
+  --border-hairline: rgba(20, 21, 24, 0.1);
+  --border-strong: rgba(20, 21, 24, 0.19);
+  --border-active-card: rgba(255, 255, 255, 0.14);
+
+  --accent: #0484d1;
+  --accent-bright: #049af4;
+  --accent-deep: #0369a8;
+  --accent-fg: #ffffff;
+  --accent-soft: rgba(4, 132, 209, 0.11);
+
+  --project-accent: var(--accent);
+  --project-accent-fg: var(--accent-fg);
+  --project-tint: rgba(4, 132, 209, 0.08);
+
+  --shadow-panel: 0 1px 3px rgba(0, 0, 0, 0.05), 0 14px 34px rgba(0, 0, 0, 0.07);
+  --shadow-dock: 0 4px 16px rgba(0, 0, 0, 0.08), 0 20px 48px rgba(0, 0, 0, 0.12);
+}
+
+:root {
+  --font-sans: 'Instrument Sans Variable', 'Instrument Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-mono: 'JetBrains Mono Variable', 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+
+  /* Strict 3-size body scale below hero */
+  --text-heading: 1.25rem;
+  --text-body: 0.9375rem;
+  --text-sm: 0.8125rem;
+
+  --radius-pill: 9999px;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-card: 20px;
+
+  --ease-spring: cubic-bezier(0.32, 0.72, 0, 1);
+  --ease-out-quart: cubic-bezier(0.25, 1, 0.5, 1);
+}

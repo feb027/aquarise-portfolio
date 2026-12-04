@@ -1,0 +1,12 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { MissingCard404 } from '@/features/notfound/MissingCard404';
+---
+
+<BaseLayout
+  title="404 — Card Not Found | aquarise"
+  description="This route is not in the aquarise portfolio deck."
+  noindex
+>
+  <MissingCard404 client:load />
+</BaseLayout>

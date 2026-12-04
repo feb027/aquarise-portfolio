@@ -1,0 +1,25 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { InteractiveResume } from '@/features/resume/InteractiveResume';
+import { buildProfilePageJsonLd } from '@/lib/seo-schema';
+
+const pageTitle = 'Resume | aquarise';
+const pageDesc =
+  'Interactive CV & 1-page ATS LaTeX PDF of Febnawan Fatur Rochman — UNSIL Informatics (GPA 3.81), BPS Tasikmalaya Software Developer Intern, and 2nd Place National ICONFEST 2026.';
+---
+
+<BaseLayout
+  title={pageTitle}
+  description={pageDesc}
+  ogType="profile"
+  jsonLd={buildProfilePageJsonLd('/resume/', pageTitle, pageDesc)}
+  navContext={{
+    kind: 'note',
+    backHref: '/about',
+    backLabel: 'About',
+  }}
+>
+  <section transition:name="portal-resume">
+    <InteractiveResume client:load />
+  </section>
+</BaseLayout>

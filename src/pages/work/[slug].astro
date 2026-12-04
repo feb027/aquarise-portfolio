@@ -1,0 +1,443 @@
+---
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { ProjectHeroExperience } from '@/features/projects/ProjectHeroExperience';
+import { ProjectGalleryStrip } from '@/features/projects/ProjectGalleryStrip';
+import { getProjectThemeProfile } from '@/features/projects/project-themes';
+import { buildProjectJsonLd } from '@/lib/seo-schema';
+
+export async function getStaticPaths() {
+  const entries = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
+  return entries.map((entry, idx) => {
+    const prev = entries[(idx - 1 + entries.length) % entries.length];
+    const next = entries[(idx + 1) % entries.length];
+    return {
+      params: { slug: entry.id },
+      props: {
+        entry,
+        prevProject: prev
+          ? {
+              slug: prev.id,
+              title: prev.data.title,
+              accent: prev.data.theme.accent,
+              coverStyle: prev.data.coverStyle,
+            }
+          : undefined,
+        nextProject: next
+          ? {
+              slug: next.id,
+              title: next.data.title,
+              accent: next.data.theme.accent,
+              coverStyle: next.data.coverStyle,
+            }
+          : undefined,
+      },
+    };
+  });
+}
+
+const { entry, prevProject, nextProject } = Astro.props;
+const { Content } = await render(entry);
+const { title, tagline, year, category, role, stack, status, links, theme, coverStyle, highlights, gallery } = entry.data;
+const themeProfile = getProjectThemeProfile(entry.id, theme.accent, coverStyle);
+const variant = themeProfile.layoutVariant;
+const hasGallery = Boolean(gallery && gallery.length > 0);
+---
+
+<BaseLayout
+  title={`${title} | aquarise`}
+  description={tagline}
+  ogImage={gallery?.[0]?.src ?? '/og-card.png'}
+  ogType="article"
+  jsonLd={buildProjectJsonLd({
+    slug: entry.id,
+    title,
+    tagline,
+    year,
+    category,
+    stack,
+    repo: links?.repo,
+    live: links?.live,
+    image: gallery?.[0]?.src,
+  })}
+  projectTheme={{
+    accent: themeProfile.accent,
+    accentFg: '#07131D',
+    surfaceTint: themeProfile.surfaceTint,
+  }}
+  navContext={{
+    kind: 'project',
+    backHref: '/projects',
+    backLabel: 'Projects',
+    prev: prevProject
+      ? {
+          href: `/work/${prevProject.slug}`,
+          label: prevProject.title,
+          slug: prevProject.slug,
+          accent: prevProject.accent,
+          coverStyle: prevProject.coverStyle,
+        }
+      : undefined,
+    next: nextProject
+      ? {
+          href: `/work/${nextProject.slug}`,
+          label: nextProject.title,
+          slug: nextProject.slug,
+          accent: nextProject.accent,
+          coverStyle: nextProject.coverStyle,
+        }
+      : undefined,
+  }}
+>
+  <div class="project-world-backdrop" data-world={themeProfile.pattern} aria-hidden="true" />
+
+  {variant === 'split-dossier' && (
+    <article class="relative z-10 space-y-11">
+      {/* Split Dossier Hero: Editorial Left + Primary Real Screenshot / Spec Spotlight Right */}
+      <header class="grid grid-cols-1 gap-8 border-b border-[var(--border-hairline)] pb-10 lg:grid-cols-12 lg:items-end">
+        <div class="space-y-5 lg:col-span-7">
+          <div class="flex flex-wrap items-center gap-2 font-mono-tech text-[12px] tracking-[0.06em]" style={`color: ${themeProfile.accent}`}>
+            <span>{themeProfile.badge}</span>
+            <span class="text-[var(--fg-muted)]">·</span>
+            <span class="capitalize text-[var(--fg-secondary)]">{status}</span>
+          </div>
+
+          <h1 class="hero-display text-[var(--fg-primary)]">{title}</h1>
+          <p class="body-copy max-w-[54ch] text-[var(--fg-secondary)]">{tagline}</p>
+
+          <div class="flex flex-wrap items-center gap-2.5 pt-1">
+            {links?.live && (
+              <a
+                href={links.live}
+                target="_blank"
+                rel="noreferrer"
+                class="btn-tactile inline-flex h-10 items-center rounded-full px-5 meta-sm font-medium"
+                style={`background-color: ${themeProfile.accent}; color: #07131D;`}
+              >
+                Live demo ↗
+              </a>
+            )}
+            {links?.repo && (
+              <a
+                href={links.repo}
+                target="_blank"
+                rel="noreferrer"
+                class="btn-tactile inline-flex h-10 items-center rounded-full border border-[var(--border-strong)] bg-[var(--bg-surface)] px-5 meta-sm font-medium text-[var(--fg-primary)] hover:border-[var(--project-accent)]"
+              >
+                GitHub ↗
+              </a>
+            )}
+          </div>
+        </div>
+
+        <div class="lg:col-span-5">
+          {hasGallery && gallery ? (
+            <figure class="overflow-hidden rounded-[14px] border border-[var(--border-hairline)] bg-[var(--bg-surface)]">
+              <img
+                src={gallery[0].src}
+                alt={gallery[0].caption}
+                loading="eager"
+                decoding="async"
+                class="aspect-[16/10] w-full object-cover"
+              />
+              <figcaption class="border-t border-[var(--border-hairline)] bg-[var(--bg-surface)]/90 px-3.5 py-2 font-mono-tech text-[11px] text-[var(--fg-secondary)]">
+                {gallery[0].caption}
+              </figcaption>
+            </figure>
+          ) : (
+            <dl class="divide-y divide-[var(--border-hairline)] border-y border-[var(--border-hairline)] font-mono-tech text-[12px]">
+              <div class="flex items-center justify-between py-3">
+                <dt class="text-[var(--fg-muted)]">YEAR</dt>
+                <dd class="tabular-nums text-[var(--fg-primary)]">{year}</dd>
+              </div>
+              <div class="flex items-center justify-between py-3">
+                <dt class="text-[var(--fg-muted)]">ROLE</dt>
+                <dd class="text-[var(--fg-primary)]">{role}</dd>
+              </div>
+              <div class="flex items-center justify-between py-3">
+                <dt class="text-[var(--fg-muted)]">DOMAIN</dt>
+                <dd class="capitalize text-[var(--fg-primary)]">{category}</dd>
+              </div>
+              <div class="flex items-center justify-between py-3">
+                <dt class="text-[var(--fg-muted)]">PRIMARY STACK</dt>
+                <dd class="text-right text-[var(--fg-primary)]">{stack.slice(0, 3).join(' · ')}</dd>
+              </div>
+            </dl>
+          )}
+        </div>
+      </header>
+
+      <section class="space-y-2">
+        <div class="font-mono-tech text-[11px] uppercase tracking-[0.1em] text-[var(--fg-muted)]">
+          Interactive Module · {themeProfile.heroLabel}
+        </div>
+        <ProjectHeroExperience client:load slug={entry.id} title={title} accent={themeProfile.accent} coverStyle={coverStyle} />
+      </section>
+
+      {hasGallery && gallery && gallery.length > 1 && (
+        <ProjectGalleryStrip client:load photos={gallery} accent={themeProfile.accent} />
+      )}
+
+      <div class="below-fold-section grid grid-cols-1 gap-8 border-t border-[var(--border-hairline)] pt-8 lg:grid-cols-12">
+        <div class="mdx-prose lg:col-span-6">
+          <Content />
+        </div>
+        <div class="space-y-6 lg:col-span-6 lg:border-l lg:border-[var(--border-hairline)] lg:pl-8">
+          <ul class="space-y-2.5">
+            {highlights.map((h) => (
+              <li class="flex items-start gap-2.5 meta-sm text-[var(--fg-secondary)]">
+                <span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full" style={`background-color: ${themeProfile.accent}`} aria-hidden="true" />
+                <span>{h}</span>
+              </li>
+            ))}
+          </ul>
+          <div class="flex flex-wrap gap-1.5 border-t border-[var(--border-hairline)] pt-4">
+            {stack.map((tech) => (
+              <span class="rounded-full border border-[var(--border-hairline)] px-2.5 py-1 font-mono-tech text-[11px] text-[var(--fg-secondary)]">
+                {tech}
+              </span>
+            ))}
+          </div>
+        </div>
+      </div>
+    </article>
+  )}
+
+  {variant === 'studio-console' && (
+    <article class="relative z-10 space-y-9">
+      {/* Studio Console: Compact Instrument Masthead putting the Hardware/Audio Console FIRST */}
+      <header class="space-y-4">
+        <div class="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+          <div class="space-y-2">
+            <div class="font-mono-tech text-[12px] tracking-[0.06em]" style={`color: ${themeProfile.accent}`}>
+              {themeProfile.badge} · {year}
+            </div>
+            <h1 class="hero-display text-[var(--fg-primary)]">{title}</h1>
+          </div>
+
+          <div class="flex flex-wrap gap-2">
+            {links?.live && (
+              <a
+                href={links.live}
+                target="_blank"
+                rel="noreferrer"
+                class="btn-tactile inline-flex h-9 items-center rounded-full px-4 meta-sm font-medium"
+                style={`background-color: ${themeProfile.accent}; color: #07131D;`}
+              >
+                Live demo ↗
+              </a>
+            )}
+            {links?.repo && (
+              <a
+                href={links.repo}
+                target="_blank"
+                rel="noreferrer"
+                class="btn-tactile inline-flex h-9 items-center rounded-full border border-[var(--border-strong)] bg-[var(--bg-surface)] px-4 meta-sm font-medium text-[var(--fg-primary)] hover:border-[var(--project-accent)]"
+              >
+                GitHub ↗
+              </a>
+            )}
+          </div>
+        </div>
+
+        <p class="body-copy max-w-[64ch] text-[var(--fg-secondary)]">{tagline}</p>
+      </header>
+
+      {/* Centerpiece Hardware / Audio Console */}
+      <ProjectHeroExperience client:load slug={entry.id} title={title} accent={themeProfile.accent} coverStyle={coverStyle} />
+
+      {/* Horizontal Key Highlights Strip */}
+      <div class="grid grid-cols-1 divide-y divide-[var(--border-hairline)] border-b border-[var(--border-hairline)] pb-6 md:grid-cols-3 md:divide-x md:divide-y-0">
+        {highlights.slice(0, 3).map((h, i) => (
+          <div class="py-4 md:px-5 md:first:pl-0 md:last:pr-0">
+            <div class="font-mono-tech text-[11px] text-[var(--fg-muted)]">SPEC 0{i + 1}</div>
+            <p class="mt-1.5 meta-sm text-[var(--fg-secondary)]">{h}</p>
+          </div>
+        ))}
+      </div>
+
+      {hasGallery && gallery && (
+        <ProjectGalleryStrip client:load photos={gallery} accent={themeProfile.accent} />
+      )}
+
+      <div class="below-fold-section flex flex-col justify-between gap-6 pt-2 lg:flex-row lg:items-start">
+        <div class="mdx-prose max-w-[58ch]">
+          <Content />
+        </div>
+        <div class="flex flex-wrap gap-1.5 lg:max-w-xs lg:justify-end">
+          {stack.map((tech) => (
+            <span class="rounded-full border border-[var(--border-hairline)] px-2.5 py-1 font-mono-tech text-[11px] text-[var(--fg-secondary)]">
+              {tech}
+            </span>
+          ))}
+        </div>
+      </div>
+    </article>
+  )}
+
+  {variant === 'telemetry-hud' && (
+    <article class="relative z-10 space-y-10">
+      {/* Telemetry HUD: Top 3-Cell Metrics Ribbon + Full-Width Live Simulation */}
+      <header class="space-y-6">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <span class="font-mono-tech text-[12px] tracking-[0.06em]" style={`color: ${themeProfile.accent}`}>
+            {themeProfile.badge}
+          </span>
+          <div class="flex flex-wrap gap-2">
+            {links?.live && (
+              <a
+                href={links.live}
+                target="_blank"
+                rel="noreferrer"
+                class="btn-tactile inline-flex h-9 items-center rounded-full px-4 meta-sm font-medium"
+                style={`background-color: ${themeProfile.accent}; color: #07131D;`}
+              >
+                Live demo ↗
+              </a>
+            )}
+            {links?.repo && (
+              <a
+                href={links.repo}
+                target="_blank"
+                rel="noreferrer"
+                class="btn-tactile inline-flex h-9 items-center rounded-full border border-[var(--border-strong)] bg-[var(--bg-surface)] px-4 meta-sm font-medium text-[var(--fg-primary)] hover:border-[var(--project-accent)]"
+              >
+                GitHub ↗
+              </a>
+            )}
+          </div>
+        </div>
+
+        <div class="space-y-3">
+          <h1 class="hero-display text-[var(--fg-primary)]">{title}</h1>
+          <p class="body-copy max-w-[60ch] text-[var(--fg-secondary)]">{tagline}</p>
+        </div>
+
+        <div class="grid grid-cols-3 divide-x divide-[var(--border-hairline)] border-y border-[var(--border-hairline)] font-mono-tech text-[12px]">
+          <div class="py-3 pr-4">
+            <div class="text-[10px] uppercase tracking-[0.08em] text-[var(--fg-muted)]">ROLE</div>
+            <div class="mt-0.5 text-[var(--fg-primary)]">{role}</div>
+          </div>
+          <div class="px-4 py-3">
+            <div class="text-[10px] uppercase tracking-[0.08em] text-[var(--fg-muted)]">RELEASE</div>
+            <div class="mt-0.5 tabular-nums text-[var(--fg-primary)]">{year} · {status}</div>
+          </div>
+          <div class="py-3 pl-4">
+            <div class="text-[10px] uppercase tracking-[0.08em] text-[var(--fg-muted)]">RUNTIME</div>
+            <div class="mt-0.5 truncate text-[var(--fg-primary)]">{stack.slice(0, 2).join(' + ')}</div>
+          </div>
+        </div>
+      </header>
+
+      <ProjectHeroExperience client:load slug={entry.id} title={title} accent={themeProfile.accent} coverStyle={coverStyle} />
+
+      <div class="below-fold-section grid grid-cols-1 gap-9 lg:grid-cols-12">
+        <div class="space-y-6 lg:col-span-7">
+          {hasGallery && gallery && (
+            <ProjectGalleryStrip client:load photos={gallery} accent={themeProfile.accent} />
+          )}
+          <div class="mdx-prose">
+            <Content />
+          </div>
+        </div>
+
+        <aside class="space-y-6 border-t border-[var(--border-hairline)] pt-6 lg:col-span-5 lg:border-t-0 lg:border-l lg:pt-0 lg:pl-7">
+          <div>
+            <h2 class="font-mono-tech text-[11px] uppercase tracking-[0.1em] text-[var(--fg-muted)]">
+              System Notes
+            </h2>
+            <ul class="mt-3 space-y-3">
+              {highlights.map((h) => (
+                <li class="flex items-start gap-2.5 meta-sm text-[var(--fg-secondary)]">
+                  <span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full" style={`background-color: ${themeProfile.accent}`} aria-hidden="true" />
+                  <span>{h}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+          <div class="flex flex-wrap gap-1.5 border-t border-[var(--border-hairline)] pt-4">
+            {stack.map((tech) => (
+              <span class="rounded-full border border-[var(--border-hairline)] px-2.5 py-1 font-mono-tech text-[11px] text-[var(--fg-secondary)]">
+                {tech}
+              </span>
+            ))}
+          </div>
+        </aside>
+      </div>
+    </article>
+  )}
+
+  {variant === 'canvas-workbench' && (
+    <article class="relative z-10 space-y-10">
+      {/* Canvas Workbench: Minimal Top Bar -> Immediate Interactive Tool -> Two-Column Brief */}
+      <header class="flex flex-col justify-between gap-5 border-b border-[var(--border-hairline)] pb-7 md:flex-row md:items-end">
+        <div class="space-y-3">
+          <div class="font-mono-tech text-[12px] tracking-[0.06em]" style={`color: ${themeProfile.accent}`}>
+            {themeProfile.badge} · {year}
+          </div>
+          <h1 class="hero-display text-[var(--fg-primary)]">{title}</h1>
+          <p class="body-copy max-w-[54ch] text-[var(--fg-secondary)]">{tagline}</p>
+        </div>
+
+        <div class="flex shrink-0 flex-wrap gap-2">
+          {links?.live && (
+            <a
+              href={links.live}
+              target="_blank"
+              rel="noreferrer"
+              class="btn-tactile inline-flex h-10 items-center rounded-full px-5 meta-sm font-medium"
+              style={`background-color: ${themeProfile.accent}; color: #07131D;`}
+            >
+              Live demo ↗
+            </a>
+          )}
+          {links?.repo && (
+            <a
+              href={links.repo}
+              target="_blank"
+              rel="noreferrer"
+              class="btn-tactile inline-flex h-10 items-center rounded-full border border-[var(--border-strong)] bg-[var(--bg-surface)] px-5 meta-sm font-medium text-[var(--fg-primary)] hover:border-[var(--project-accent)]"
+            >
+              GitHub ↗
+            </a>
+          )}
+        </div>
+      </header>
+
+      <ProjectHeroExperience client:load slug={entry.id} title={title} accent={themeProfile.accent} coverStyle={coverStyle} />
+
+      {hasGallery && gallery && (
+        <ProjectGalleryStrip client:load photos={gallery} accent={themeProfile.accent} />
+      )}
+
+      <div class="below-fold-section grid grid-cols-1 gap-8 pt-2 lg:grid-cols-12">
+        <div class="space-y-5 lg:col-span-5">
+          <div class="mdx-prose">
+            <Content />
+          </div>
+          <div class="flex flex-wrap gap-1.5">
+            {stack.map((tech) => (
+              <span class="rounded-full border border-[var(--border-hairline)] px-2.5 py-1 font-mono-tech text-[11px] text-[var(--fg-secondary)]">
+                {tech}
+              </span>
+            ))}
+          </div>
+        </div>
+
+        <div class="border-t border-[var(--border-hairline)] pt-5 lg:col-span-7 lg:border-t-0 lg:border-l lg:pt-0 lg:pl-8">
+          <h2 class="font-mono-tech text-[11px] uppercase tracking-[0.1em] text-[var(--fg-muted)]">
+            Key Capabilities
+          </h2>
+          <ul class="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-2">
+            {highlights.map((h) => (
+              <li class="flex items-start gap-2.5 meta-sm text-[var(--fg-secondary)]">
+                <span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full" style={`background-color: ${themeProfile.accent}`} aria-hidden="true" />
+                <span>{h}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </article>
+  )}
+</BaseLayout>

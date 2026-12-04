@@ -1,0 +1,53 @@
+import { useState } from 'react';
+import { TextMorph } from 'torph/react';
+import { toast } from 'sonner';
+import { Check, Copy } from 'lucide-react';
+import { soundEngine } from '@/features/audio/sound-engine';
+
+interface CopyActionButtonProps {
+  value: string;
+  label: string;
+  copiedLabel?: string;
+  toastMessage?: string;
+  variant?: 'primary' | 'subtle';
+  className?: string;
+}
+
+export function CopyActionButton({
+  value,
+  label,
+  copiedLabel = 'Copied',
+  toastMessage,
+  variant = 'primary',
+  className = '',
+}: CopyActionButtonProps) {
+  const [copied, setCopied] = useState(false);
+
+  const handleCopy = () => {
+    void navigator.clipboard?.writeText(value);
+    soundEngine.playLockIn();
+    setCopied(true);
+    toast.success(toastMessage ?? `${label} copied`);
+    window.setTimeout(() => setCopied(false), 1800);
+  };
+
+  return (
+    <button
+      type="button"
+      onClick={handleCopy}
+      className={`btn-tactile inline-flex h-10 items-center gap-2 rounded-full px-4 meta-sm font-medium ${
+        variant === 'primary'
+          ? ''
+          : 'border border-[var(--border-hairline)] bg-[var(--bg-surface-elevated)] text-[var(--fg-primary)] hover:border-[var(--border-strong)]'
+      } ${className}`}
+      style={
+        variant === 'primary'
+          ? { backgroundColor: 'var(--accent)', color: 'var(--accent-fg)' }
+          : undefined
+      }
+    >
+      {copied ? <Check size={14} strokeWidth={2.2} /> : <Copy size={14} strokeWidth={1.9} />}
+      <TextMorph>{copied ? copiedLabel : label}</TextMorph>
+    </button>
+  );
+}

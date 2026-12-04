@@ -1,0 +1,42 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { PROFILE } from '@/data/profile';
+import { FannedDeck } from '@/features/deck/FannedDeck';
+import { HomeAtmosphere } from '@/features/deck/HomeAtmosphere';
+import { buildHomeJsonLd } from '@/lib/seo-schema';
+
+const [projects, lab, notes] = await Promise.all([
+  getCollection('projects'),
+  getCollection('lab'),
+  getCollection('notes'),
+]);
+
+const counts = {
+  projects: projects.length,
+  lab: lab.length,
+  notes: notes.length,
+};
+---
+
+<BaseLayout
+  title={`${PROFILE.handle} | ${PROFILE.shortName}`}
+  description="Interactive software engineering portfolio of Febnawan Fatur Rochman (Aqua) — Full-Stack Web, low-latency Rust audio, CPU Edge AI, and embedded ESP32."
+  jsonLd={buildHomeJsonLd()}
+  fullHeight
+>
+  <HomeAtmosphere client:load />
+
+  <section class="relative z-10 flex w-full max-w-[1260px] flex-col items-center text-center">
+    <h1 class="hero-display max-w-[18ch] text-[var(--fg-primary)]">
+      {PROFILE.headline}
+    </h1>
+    <p class="mt-3 max-w-[50ch] body-copy text-[var(--fg-secondary)]">
+      Software, fast interfaces, and interactive experiments by {PROFILE.name}.
+    </p>
+
+    <div class="mt-6 w-full sm:mt-8">
+      <FannedDeck client:load counts={counts} />
+    </div>
+  </section>
+</BaseLayout>

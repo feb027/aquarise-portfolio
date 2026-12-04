@@ -1,0 +1,20 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { AboutDossier } from '@/features/about/AboutDossier';
+import { buildProfilePageJsonLd } from '@/lib/seo-schema';
+
+const pageTitle = 'About | aquarise';
+const pageDesc =
+  'Engineering trajectory, stack, and background of Febnawan Fatur Rochman (Aqua) — Informatics UNSIL, BPS Tasikmalaya intern, and 2nd Place ICONFEST 2026.';
+---
+
+<BaseLayout
+  title={pageTitle}
+  description={pageDesc}
+  ogType="profile"
+  jsonLd={buildProfilePageJsonLd('/about/', pageTitle, pageDesc)}
+>
+  <section transition:name="portal-about">
+    <AboutDossier client:load />
+  </section>
+</BaseLayout>

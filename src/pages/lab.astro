@@ -1,0 +1,12 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { LabSandbox } from '@/features/lab/LabSandbox';
+---
+
+<BaseLayout
+  title="Lab | aquarise"
+  description="Full-viewport 60fps interactive sandbox: elastic harmonic strings, gravity orbs, magnetic field, ripple grid, and FPS / osu! aim."
+  fullscreenCanvas
+>
+  <LabSandbox client:load />
+</BaseLayout>

@@ -1,0 +1,8 @@
+---
+title: "Zero-MP3 UI sound design with Web Audio API"
+date: 2026-11-15
+topic: "Web Audio"
+summary: "Synthesizing hover ticks, lock-in thuds, and osu!-inspired hit confirms in under 1 KB of TypeScript."
+---
+
+Shipping a dozen WAV or MP3 clips for micro-interactions adds network requests, decode latency, and cache overhead. By combining a short bandpass-filtered noise burst with a fast exponential pitch drop on an `OscillatorNode`, every tactile click in this site runs in under 1 KB of code and adapts dynamically to card index and combo count.
