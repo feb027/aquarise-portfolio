@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Maximize2, X } from 'lucide-react';
 import { soundEngine } from '@/features/audio/sound-engine';
 
@@ -17,6 +17,18 @@ export function ProjectGalleryStrip({
   const [activeIdx, setActiveIdx] = useState(0);
   const [lightboxOpen, setLightboxOpen] = useState(false);
 
+  useEffect(() => {
+    if (!lightboxOpen) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        e.preventDefault();
+        setLightboxOpen(false);
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [lightboxOpen]);
+
   if (!photos || photos.length === 0) return null;
   const current = photos[activeIdx] ?? photos[0];
 
@@ -32,14 +44,14 @@ export function ProjectGalleryStrip({
             setLightboxOpen(true);
             soundEngine.playSwitch(true);
           }}
-          className="btn-tactile inline-flex h-8 items-center gap-1.5 rounded-full border border-[var(--border-hairline)] px-3 font-mono-tech text-[11px] text-[var(--fg-secondary)] hover:border-[var(--project-accent)] hover:text-[var(--fg-primary)]"
+          className="btn-tactile inline-flex h-11 items-center gap-1.5 rounded-full border border-[var(--border-hairline)] px-3.5 font-mono-tech text-[11px] text-[var(--fg-secondary)] hover:border-[var(--project-accent)] hover:text-[var(--fg-primary)] sm:h-8 sm:px-3"
         >
           <Maximize2 size={12} />
           <span>Expand</span>
         </button>
       </div>
 
-      {/* Main real screenshot display */}
+      {/* Main real screenshot display (aspect-locked to prevent CLS on load & tab switch) */}
       <button
         type="button"
         onClick={() => {
@@ -48,13 +60,15 @@ export function ProjectGalleryStrip({
         }}
         className="group relative block w-full overflow-hidden rounded-[16px] border border-[var(--border-hairline)] bg-[var(--bg-surface)] text-left"
       >
-        <img
-          src={current.src}
-          alt={current.caption}
-          loading="lazy"
-          decoding="async"
-          className="max-h-[440px] w-full object-contain transition-transform duration-300 group-hover:scale-[1.01]"
-        />
+        <div className="flex aspect-[16/10] w-full items-center justify-center bg-[var(--bg-canvas)]/35">
+          <img
+            src={current.src}
+            alt={current.caption}
+            loading="lazy"
+            decoding="async"
+            className="h-full w-full object-contain transition-transform duration-300 group-hover:scale-[1.01]"
+          />
+        </div>
         <div className="border-t border-[var(--border-hairline)] bg-[var(--bg-surface)]/85 px-4 py-2.5 font-mono-tech text-[12px] text-[var(--fg-secondary)]">
           {current.caption}
         </div>
@@ -97,14 +111,15 @@ export function ProjectGalleryStrip({
         <div
           role="dialog"
           aria-modal="true"
+          aria-label="Expanded project screenshot"
           onClick={() => setLightboxOpen(false)}
-          className="fixed inset-0 z-[9990] flex flex-col items-center justify-center bg-black/85 p-4 backdrop-blur-md sm:p-8"
+          className="fixed inset-0 z-[9990] flex flex-col items-center justify-center overscroll-contain bg-black/85 p-4 backdrop-blur-md sm:p-8"
         >
           <button
             type="button"
             onClick={() => setLightboxOpen(false)}
             aria-label="Close expanded screenshot"
-            className="btn-tactile fixed top-5 right-5 flex h-10 w-10 items-center justify-center rounded-full border border-white/20 bg-black/60 text-white hover:border-[var(--accent-bright)]"
+            className="btn-tactile fixed top-5 right-5 flex h-11 w-11 items-center justify-center rounded-full border border-white/20 bg-black/60 text-white hover:border-[var(--accent-bright)]"
           >
             <X size={18} />
           </button>

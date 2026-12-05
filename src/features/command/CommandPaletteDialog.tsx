@@ -58,14 +58,14 @@ export function CommandPaletteDialog({ open, onClose, projects }: CommandPalette
               <Command.Input
                 autoFocus
                 placeholder="Jump to a portal, project, or action..."
-                className="w-full bg-transparent text-[15px] text-[var(--fg-primary)] placeholder:text-[var(--fg-muted)] focus:outline-none"
+                className="w-full bg-transparent text-[16px] text-[var(--fg-primary)] placeholder:text-[var(--fg-muted)] focus:outline-none sm:text-[15px]"
               />
               <kbd className="rounded-md border border-[var(--border-hairline)] px-1.5 py-0.5 font-mono-tech text-[13px] text-[var(--fg-muted)]">
                 ESC
               </kbd>
             </div>
 
-            <Command.List className="max-h-[360px] overflow-y-auto p-2 [scrollbar-color:var(--border-strong)_transparent] [scrollbar-width:thin]">
+            <Command.List className="max-h-[360px] overflow-y-auto overscroll-contain p-2 [scrollbar-color:var(--border-strong)_transparent] [scrollbar-width:thin]">
               <Command.Empty className="py-8 text-center meta-sm text-[var(--fg-muted)]">
                 No matching command or project.
               </Command.Empty>

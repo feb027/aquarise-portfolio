@@ -168,6 +168,48 @@
     color 160ms var(--ease-out-quart);
 }
 
-.btn-tactile:active {
+.btn-tactile:not(:disabled):active {
   transform: scale(0.97);
+}
+
+/* Contextual icon cross-fade (transitions.dev / better-motion: scale + opacity + 2px blur, 200ms) */
+.icon-swap-layer {
+  position: absolute;
+  inset: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition:
+    opacity 200ms var(--ease-out-quart),
+    transform 200ms var(--ease-out-quart),
+    filter 200ms var(--ease-out-quart);
+}
+
+.icon-swap-visible {
+  opacity: 1;
+  transform: scale(1);
+  filter: blur(0px);
+}
+
+.icon-swap-hidden {
+  opacity: 0;
+  transform: scale(0.55);
+  filter: blur(2px);
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn-tactile,
+  .icon-swap-layer {
+    transition-duration: 0.01ms !important;
+  }
+
+  .btn-tactile:not(:disabled):active {
+    transform: none;
+  }
+
+  .icon-swap-hidden {
+    transform: none;
+    filter: none;
+  }
 }

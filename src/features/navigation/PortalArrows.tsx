@@ -168,7 +168,7 @@ export function PortalArrows({ initialPath }: PortalArrowsProps) {
         <button
           type="button"
           onClick={goBack}
-          className="btn-tactile pointer-events-auto inline-flex h-10 items-center gap-2 rounded-full border border-[var(--border-hairline)] bg-[var(--bg-surface)]/92 px-3.5 meta-sm font-medium text-[var(--fg-secondary)] backdrop-blur-md hover:border-[var(--accent)] hover:text-[var(--fg-primary)] sm:h-9"
+          className="btn-tactile pointer-events-auto inline-flex h-11 items-center gap-2 rounded-full border border-[var(--border-hairline)] bg-[var(--bg-surface)]/92 px-3.5 meta-sm font-medium text-[var(--fg-secondary)] backdrop-blur-md hover:border-[var(--accent)] hover:text-[var(--fg-primary)] sm:h-9"
           title={subContext ? `Back to ${subContext.backLabel}` : 'Back to Card Deck'}
         >
           {subContext ? (
@@ -187,14 +187,14 @@ export function PortalArrows({ initialPath }: PortalArrowsProps) {
           onClick={() => goTarget(prevTarget, 'prev')}
           aria-label={`Previous ${subContext?.kind ?? 'portal'}: ${prevTarget.label}`}
           title={`Previous: ${prevTarget.label} ([)`}
-          className="group fixed top-1/2 left-3 z-30 hidden -translate-y-1/2 items-center gap-2 rounded-full border border-[var(--border-hairline)] bg-[var(--bg-surface)]/88 p-2.5 text-[var(--fg-secondary)] backdrop-blur-md transition-all duration-200 hover:border-[var(--accent)] hover:pr-4 hover:text-[var(--fg-primary)] md:inline-flex lg:left-4"
+          className="group fixed top-1/2 left-3 z-30 hidden -translate-y-1/2 items-center gap-2 rounded-full border border-[var(--border-hairline)] bg-[var(--bg-surface)]/88 p-2.5 text-[var(--fg-secondary)] backdrop-blur-md transition-[padding,border-color,color] duration-200 hover:border-[var(--accent)] hover:pr-4 hover:text-[var(--fg-primary)] md:inline-flex lg:left-4"
         >
           <ArrowLeft
             size={16}
             strokeWidth={2}
             className="shrink-0 transition-transform duration-200 group-hover:-translate-x-0.5 group-hover:text-[var(--accent-bright)]"
           />
-          <span className="max-w-0 overflow-hidden whitespace-nowrap text-left opacity-0 transition-all duration-200 group-hover:max-w-[170px] group-hover:opacity-100">
+          <span className="max-w-0 overflow-hidden whitespace-nowrap text-left opacity-0 transition-[max-width,opacity] duration-200 group-hover:max-w-[170px] group-hover:opacity-100">
             <span className="block font-mono-tech text-[10px] uppercase tracking-[0.08em] text-[var(--fg-muted)]">
               {subContext?.kind === 'project'
                 ? 'Prev project'
@@ -215,9 +215,9 @@ export function PortalArrows({ initialPath }: PortalArrowsProps) {
           onClick={() => goTarget(nextTarget, 'next')}
           aria-label={`Next ${subContext?.kind ?? 'portal'}: ${nextTarget.label}`}
           title={`Next: ${nextTarget.label} (])`}
-          className="group fixed top-1/2 right-3 z-30 hidden -translate-y-1/2 items-center gap-2 rounded-full border border-[var(--border-hairline)] bg-[var(--bg-surface)]/88 p-2.5 text-[var(--fg-secondary)] backdrop-blur-md transition-all duration-200 hover:border-[var(--accent)] hover:pl-4 hover:text-[var(--fg-primary)] md:inline-flex lg:right-4"
+          className="group fixed top-1/2 right-3 z-30 hidden -translate-y-1/2 items-center gap-2 rounded-full border border-[var(--border-hairline)] bg-[var(--bg-surface)]/88 p-2.5 text-[var(--fg-secondary)] backdrop-blur-md transition-[padding,border-color,color] duration-200 hover:border-[var(--accent)] hover:pl-4 hover:text-[var(--fg-primary)] md:inline-flex lg:right-4"
         >
-          <span className="max-w-0 overflow-hidden whitespace-nowrap text-right opacity-0 transition-all duration-200 group-hover:max-w-[170px] group-hover:opacity-100">
+          <span className="max-w-0 overflow-hidden whitespace-nowrap text-right opacity-0 transition-[max-width,opacity] duration-200 group-hover:max-w-[170px] group-hover:opacity-100">
             <span className="block font-mono-tech text-[10px] uppercase tracking-[0.08em] text-[var(--fg-muted)]">
               {subContext?.kind === 'project'
                 ? 'Next project'
@@ -241,7 +241,7 @@ export function PortalArrows({ initialPath }: PortalArrowsProps) {
       {(prevTarget || nextTarget) && pathname !== '/lab' && (
         <nav
           aria-label="Adjacent items"
-          className="relative z-10 mx-auto mt-12 mb-8 flex w-full max-w-[1040px] items-center justify-between border-t border-[var(--border-hairline)] px-5 pt-6 md:hidden"
+          className="relative z-10 mx-auto mt-12 mb-8 flex w-full max-w-[1040px] items-center justify-between border-t border-[var(--border-hairline)] px-5 pt-6 pb-[env(safe-area-inset-bottom)] md:hidden"
         >
           {prevTarget ? (
             <button

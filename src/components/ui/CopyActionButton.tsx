@@ -3,6 +3,7 @@ import { TextMorph } from 'torph/react';
 import { toast } from 'sonner';
 import { Check, Copy } from 'lucide-react';
 import { soundEngine } from '@/features/audio/sound-engine';
+import { IconSwap } from './IconSwap';
 
 interface CopyActionButtonProps {
   value: string;
@@ -35,7 +36,7 @@ export function CopyActionButton({
     <button
       type="button"
       onClick={handleCopy}
-      className={`btn-tactile inline-flex h-10 items-center gap-2 rounded-full px-4 meta-sm font-medium ${
+      className={`btn-tactile inline-flex h-11 items-center gap-2 rounded-full px-4 meta-sm font-medium sm:h-10 ${
         variant === 'primary'
           ? ''
           : 'border border-[var(--border-hairline)] bg-[var(--bg-surface-elevated)] text-[var(--fg-primary)] hover:border-[var(--border-strong)]'
@@ -46,8 +47,16 @@ export function CopyActionButton({
           : undefined
       }
     >
-      {copied ? <Check size={14} strokeWidth={2.2} /> : <Copy size={14} strokeWidth={1.9} />}
+      <IconSwap
+        swapped={copied}
+        sizeClass="h-3.5 w-3.5"
+        defaultIcon={<Copy size={14} strokeWidth={1.9} />}
+        swappedIcon={<Check size={14} strokeWidth={2.2} />}
+      />
       <TextMorph>{copied ? copiedLabel : label}</TextMorph>
+      <span className="sr-only" role="status" aria-live="polite">
+        {copied ? (toastMessage ?? `${label} copied`) : ''}
+      </span>
     </button>
   );
 }

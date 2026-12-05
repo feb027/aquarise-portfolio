@@ -491,7 +491,7 @@ export function ProjectTransitionOverlay() {
       />
 
       <div
-        className="relative z-10 flex flex-col items-center gap-4 text-center transition-all duration-250 ease-out"
+        className="relative z-10 flex flex-col items-center gap-4 text-center transition-[transform,opacity] duration-250 ease-out"
         style={{
           opacity: isRevealing ? 0 : 1,
           transform: isRevealing ? 'translateY(-10px) scale(0.97)' : 'translateY(0) scale(1)',

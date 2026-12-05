@@ -5,6 +5,15 @@
 @import "./surfaces.css";
 @import "./transitions.css";
 
+/* Prevent sticky :hover states on touch devices (emilkowalski/mobile-native) */
+@custom-variant hover {
+  @media (hover: hover) and (pointer: fine) {
+    &:hover {
+      @slot;
+    }
+  }
+}
+
 @layer base {
   html {
     background-color: var(--bg-canvas);
@@ -14,9 +23,24 @@
     -moz-osx-font-smoothing: grayscale;
     font-optical-sizing: auto;
     text-rendering: optimizeLegibility;
+    -webkit-tap-highlight-color: transparent;
+    -webkit-text-size-adjust: 100%;
     scroll-behavior: smooth;
+    scroll-padding-top: 6rem;
     overflow-x: clip;
     max-width: 100%;
+  }
+
+  button,
+  a,
+  [role="button"] {
+    touch-action: manipulation;
+  }
+
+  button,
+  [role="button"] {
+    user-select: none;
+    -webkit-user-select: none;
   }
 
   body {
@@ -62,6 +86,7 @@
   font-weight: 600;
   letter-spacing: -0.035em;
   line-height: 1.08;
+  text-wrap: balance;
 }
 
 .page-heading {
@@ -69,12 +94,14 @@
   font-weight: 600;
   letter-spacing: -0.02em;
   line-height: 1.25;
+  text-wrap: balance;
 }
 
 .body-copy {
   font-size: var(--text-body);
   line-height: 1.6;
   max-width: 65ch;
+  text-wrap: pretty;
 }
 
 .meta-sm {
@@ -90,6 +117,7 @@
   margin-top: 2.25rem;
   margin-bottom: 0.75rem;
   color: var(--fg-primary);
+  text-wrap: balance;
 }
 
 .mdx-prose p,
@@ -98,6 +126,7 @@
   line-height: 1.68;
   color: var(--fg-secondary);
   max-width: 65ch;
+  text-wrap: pretty;
 }
 
 .mdx-prose p + p {

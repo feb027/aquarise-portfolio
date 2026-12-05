@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { AnimatePresence, LazyMotion, m } from 'motion/react';
+import { AnimatePresence, LazyMotion, MotionConfig, m } from 'motion/react';
 import { ArrowUpRight, Download, FileText } from 'lucide-react';
 import { loadMotionFeatures } from '@/lib/motion-features';
 import { ScrambleText } from '@/components/ui/ScrambleText';
@@ -170,7 +170,8 @@ export function AboutDossier() {
   };
 
   return (
-    <LazyMotion features={loadMotionFeatures} strict>
+    <MotionConfig reducedMotion="user">
+      <LazyMotion features={loadMotionFeatures} strict>
       <div className="space-y-14">
         {/* 1. Kinetic Typographic Interactive Statement */}
         <header className="space-y-7 border-b border-[var(--border-hairline)] pb-10">
@@ -404,7 +405,7 @@ export function AboutDossier() {
                     e.preventDefault();
                     openProjectWithTransition(proj.slug, proj.title);
                   }}
-                  className="btn-tactile inline-flex h-10 items-center gap-1.5 rounded-full border px-4 meta-sm font-medium transition-all duration-200"
+                  className="btn-tactile inline-flex h-10 items-center gap-1.5 rounded-full border px-4 meta-sm font-medium transition-[transform,opacity,border-color,color] duration-200"
                   style={{
                     borderColor: matches ? 'var(--border-strong)' : 'var(--border-hairline)',
                     color: matches ? 'var(--fg-primary)' : 'var(--fg-muted)',
@@ -426,6 +427,7 @@ export function AboutDossier() {
           </div>
         </section>
       </div>
-    </LazyMotion>
+      </LazyMotion>
+    </MotionConfig>
   );
 }

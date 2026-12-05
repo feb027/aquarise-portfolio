@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
-import { LazyMotion, m } from 'motion/react';
+import { LazyMotion, MotionConfig, m } from 'motion/react';
 import { ArrowUpRight } from 'lucide-react';
 import { loadMotionFeatures } from '@/lib/motion-features';
 import { PORTAL_CARDS, type PortalCardDef } from '@/data/profile';
@@ -196,8 +196,9 @@ function MobileFannedDeck({
   const fractionalDelta = dragDx / 165;
 
   return (
-    <LazyMotion features={loadMotionFeatures} strict>
-      <div className="flex w-full flex-col items-center">
+    <MotionConfig reducedMotion="user">
+      <LazyMotion features={loadMotionFeatures} strict>
+        <div className="flex w-full flex-col items-center">
         <div
           onTouchStart={handleTouchStart}
           onTouchMove={handleTouchMove}
@@ -277,10 +278,10 @@ function MobileFannedDeck({
                 aria-selected={active}
                 aria-label={`Focus ${portal.title}`}
                 onClick={() => onSelectIndex(idx)}
-                className="btn-tactile flex h-8 items-center justify-center px-1"
+                className="btn-tactile flex h-11 items-center justify-center px-2"
               >
                 <span
-                  className="block h-1.5 rounded-full transition-all duration-200"
+                  className="block h-1.5 rounded-full transition-[width,background-color] duration-200 ease-out"
                   style={{
                     width: active ? '22px' : '6px',
                     backgroundColor: active ? portal.accent : 'var(--border-strong)',
@@ -291,7 +292,8 @@ function MobileFannedDeck({
           })}
         </div>
       </div>
-    </LazyMotion>
+      </LazyMotion>
+    </MotionConfig>
   );
 }
 
@@ -448,8 +450,9 @@ export function FannedDeck({ counts }: FannedDeckProps) {
 
   // Desktop: True Symmetric 5-Card Interactive Hand
   return (
-    <LazyMotion features={loadMotionFeatures} strict>
-      <div
+    <MotionConfig reducedMotion="user">
+      <LazyMotion features={loadMotionFeatures} strict>
+        <div
         onWheel={handleWheel}
         onPointerDown={handleStagePointerDown}
         onPointerMove={handleStagePointerMove}
@@ -519,6 +522,7 @@ export function FannedDeck({ counts }: FannedDeckProps) {
           );
         })}
       </div>
-    </LazyMotion>
+      </LazyMotion>
+    </MotionConfig>
   );
 }

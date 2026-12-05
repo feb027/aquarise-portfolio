@@ -1,11 +1,12 @@
 import { useEffect, useState } from 'react';
-import { LazyMotion, m } from 'motion/react';
+import { LazyMotion, MotionConfig, m } from 'motion/react';
 import { toast } from 'sonner';
 import { ArrowUpRight, Check, Clock, Copy, Download, FileText, Mail } from 'lucide-react';
 import { loadMotionFeatures } from '@/lib/motion-features';
 import { PROFILE } from '@/data/profile';
 import { soundEngine } from '@/features/audio/sound-engine';
 import { navigateDirectionalWipe } from '@/lib/navigation';
+import { IconSwap } from '@/components/ui/IconSwap';
 
 const CHANNELS = [
   { label: 'GitHub', handle: '@feb027', detail: '48 public repos · code & experiments', href: PROFILE.links.github },
@@ -81,17 +82,18 @@ export function ContactSignal() {
   };
 
   return (
-    <LazyMotion features={loadMotionFeatures} strict>
-      <div className="space-y-14">
-        {/* Monumental Direct-Connect Signal Hero — Zero Form / Zero Composer */}
-        <header className="space-y-6 border-b border-[var(--border-hairline)] pb-10">
-          <div className="flex flex-wrap items-center gap-2.5 font-mono-tech text-[12px] text-[var(--accent-bright)]">
-            <span className="relative flex h-2.5 w-2.5 items-center justify-center">
-              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[var(--accent-bright)] opacity-50" />
-              <span className="relative inline-flex h-2 w-2 rounded-full bg-[var(--accent-bright)]" />
-            </span>
-            <span>OPEN FOR ROLES &amp; COLLABORATIONS</span>
-          </div>
+    <MotionConfig reducedMotion="user">
+      <LazyMotion features={loadMotionFeatures} strict>
+        <div className="space-y-14">
+          {/* Monumental Direct-Connect Signal Hero — Zero Form / Zero Composer */}
+          <header className="space-y-6 border-b border-[var(--border-hairline)] pb-10">
+            <div className="flex flex-wrap items-center gap-2.5 font-mono-tech text-[12px] text-[var(--accent-bright)]">
+              <span className="relative flex h-2.5 w-2.5 items-center justify-center">
+                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[var(--accent-bright)] opacity-50 motion-reduce:animate-none" />
+                <span className="relative inline-flex h-2 w-2 rounded-full bg-[var(--accent-bright)]" />
+              </span>
+              <span>OPEN FOR ROLES &amp; COLLABORATIONS</span>
+            </div>
 
           <h1 className="hero-display max-w-[14ch] text-[var(--fg-primary)]">
             Let&apos;s build something fast.
@@ -126,11 +128,19 @@ export function ContactSignal() {
               <button
                 type="button"
                 onClick={handleCopyEmail}
-                className="btn-tactile inline-flex h-10 items-center gap-2 rounded-full px-4 meta-sm font-medium"
+                className="btn-tactile inline-flex h-11 items-center gap-2 rounded-full px-4 meta-sm font-medium sm:h-10"
                 style={{ backgroundColor: 'var(--accent)', color: 'var(--accent-fg)' }}
               >
-                {copied ? <Check size={14} /> : <Copy size={14} />}
+                <IconSwap
+                  swapped={copied}
+                  sizeClass="h-3.5 w-3.5"
+                  defaultIcon={<Copy size={14} />}
+                  swappedIcon={<Check size={14} />}
+                />
                 <span>{copied ? 'Copied email' : 'Copy email'}</span>
+                <span className="sr-only" role="status" aria-live="polite">
+                  {copied ? 'Email address copied to clipboard' : ''}
+                </span>
               </button>
 
               <a
@@ -225,20 +235,22 @@ export function ContactSignal() {
                     setInspectHour(h);
                     soundEngine.playHoverTick(h % 5);
                   }}
-                  className="group flex h-11 flex-col items-center justify-end gap-1 rounded-[4px] py-1 focus:outline-none"
+                  className="group flex h-11 flex-col items-center justify-end gap-1 rounded-[4px] py-1"
                 >
-                  <span
-                    className="w-full rounded-[2px] transition-all duration-150"
-                    style={{
-                      height: isInspected || isNow ? '28px' : isActiveWindow ? '16px' : '8px',
-                      backgroundColor:
-                        isInspected || isNow
-                          ? 'var(--accent-bright)'
-                          : isActiveWindow
-                            ? 'var(--accent-soft)'
-                            : 'var(--border-hairline)',
-                    }}
-                  />
+                  <span className="flex h-7 w-full items-end">
+                    <span
+                      className="h-full w-full origin-bottom rounded-[2px] transition-[transform,background-color] duration-150 ease-out"
+                      style={{
+                        transform: `scaleY(${isInspected || isNow ? 1 : isActiveWindow ? 0.57 : 0.29})`,
+                        backgroundColor:
+                          isInspected || isNow
+                            ? 'var(--accent-bright)'
+                            : isActiveWindow
+                              ? 'var(--accent-soft)'
+                              : 'var(--border-hairline)',
+                      }}
+                    />
+                  </span>
                   <span className="font-mono-tech text-[9px] tabular-nums text-[var(--fg-muted)]">
                     {h % 6 === 0 ? String(h).padStart(2, '0') : ''}
                   </span>
@@ -297,6 +309,7 @@ export function ContactSignal() {
           </div>
         </section>
       </div>
-    </LazyMotion>
+      </LazyMotion>
+    </MotionConfig>
   );
 }

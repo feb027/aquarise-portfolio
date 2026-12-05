@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { AnimatePresence, LazyMotion, m, useMotionValue, useSpring } from 'motion/react';
+import { AnimatePresence, LazyMotion, MotionConfig, m, useMotionValue, useSpring } from 'motion/react';
 import { ArrowUpRight, LayoutGrid, List, Search } from 'lucide-react';
 import { loadMotionFeatures } from '@/lib/motion-features';
 import { ProjectArtwork, type CoverStyle } from '@/components/ui/ProjectArtwork';
@@ -131,7 +131,8 @@ export function ProjectsSplitIndex({ projects }: ProjectsSplitIndexProps) {
   };
 
   return (
-    <LazyMotion features={loadMotionFeatures} strict>
+    <MotionConfig reducedMotion="user">
+      <LazyMotion features={loadMotionFeatures} strict>
       {/* Subtle ambient tint reacting only while a project is hovered */}
       <div
         className="project-ambient-wash"
@@ -163,7 +164,7 @@ export function ProjectsSplitIndex({ projects }: ProjectsSplitIndexProps) {
                     setHoveredSlug(null);
                     soundEngine.playHoverTick(1);
                   }}
-                  className={`relative shrink-0 rounded-full px-3.5 py-1.5 meta-sm font-medium transition-colors duration-150 ${
+                  className={`relative shrink-0 rounded-full px-3.5 py-2.5 meta-sm font-medium transition-colors duration-150 sm:py-1.5 ${
                     active
                       ? 'text-[var(--fg-primary)]'
                       : 'text-[var(--fg-secondary)] hover:text-[var(--fg-primary)]'
@@ -193,7 +194,7 @@ export function ProjectsSplitIndex({ projects }: ProjectsSplitIndexProps) {
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
                 placeholder="Search..."
-                className="h-9 w-full rounded-full border border-[var(--border-hairline)] bg-[var(--bg-surface)] pr-3 pl-8 meta-sm text-[var(--fg-primary)] placeholder:text-[var(--fg-muted)] focus:border-[var(--accent)] focus:outline-none"
+                className="h-10 w-full rounded-full border border-[var(--border-hairline)] bg-[var(--bg-surface)] pr-3 pl-8 text-[16px] text-[var(--fg-primary)] placeholder:text-[var(--fg-muted)] focus:border-[var(--accent)] focus:outline-none sm:h-9 sm:text-[13px]"
               />
             </label>
 
@@ -220,7 +221,7 @@ export function ProjectsSplitIndex({ projects }: ProjectsSplitIndexProps) {
                       setHoveredSlug(null);
                       soundEngine.playSwitch(id === 'gallery');
                     }}
-                    className={`relative inline-flex h-8 items-center gap-1.5 rounded-full px-3 meta-sm font-medium transition-colors ${
+                    className={`relative inline-flex h-10 items-center gap-1.5 rounded-full px-3 meta-sm font-medium transition-colors sm:h-8 ${
                       active
                         ? 'text-[var(--accent-fg)]'
                         : 'text-[var(--fg-secondary)] hover:text-[var(--fg-primary)]'
@@ -442,6 +443,7 @@ export function ProjectsSplitIndex({ projects }: ProjectsSplitIndexProps) {
           </m.div>
         )}
       </AnimatePresence>
-    </LazyMotion>
+      </LazyMotion>
+    </MotionConfig>
   );
 }

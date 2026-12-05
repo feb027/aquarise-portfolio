@@ -3,6 +3,7 @@ import { Bookmark, Check, Link2, Sparkles, Type } from 'lucide-react';
 import { toast } from 'sonner';
 import { SafeNumberFlow as NumberFlow } from '@/components/ui/SafeNumberFlow';
 import { soundEngine } from '@/features/audio/sound-engine';
+import { IconSwap } from '@/components/ui/IconSwap';
 
 interface HeadingItem {
   id: string;
@@ -175,7 +176,7 @@ export function NoteReaderRail({
           <button
             type="button"
             onClick={handleResonate}
-            className="btn-tactile inline-flex h-9 items-center gap-1.5 rounded-full border px-3 font-mono-tech text-[12px] tabular-nums"
+            className="btn-tactile inline-flex h-11 items-center gap-1.5 rounded-full border px-3.5 font-mono-tech text-[12px] tabular-nums sm:h-9 sm:px-3"
             style={{
               borderColor: resonateCount > 0 ? 'var(--accent)' : 'var(--border-hairline)',
               color: resonateCount > 0 ? 'var(--accent-bright)' : 'var(--fg-secondary)',
@@ -192,7 +193,7 @@ export function NoteReaderRail({
               setRelaxedType((v) => !v);
               soundEngine.playSwitch(!relaxedType);
             }}
-            className="btn-tactile inline-flex h-9 items-center gap-1.5 rounded-full border border-[var(--border-hairline)] px-3 meta-sm text-[var(--fg-secondary)] hover:border-[var(--accent)] hover:text-[var(--fg-primary)]"
+            className="btn-tactile inline-flex h-11 items-center gap-1.5 rounded-full border border-[var(--border-hairline)] px-3.5 meta-sm text-[var(--fg-secondary)] hover:border-[var(--accent)] hover:text-[var(--fg-primary)] sm:h-9 sm:px-3"
             title="Toggle reading text scale"
           >
             <Type size={13} />
@@ -202,7 +203,7 @@ export function NoteReaderRail({
           <button
             type="button"
             onClick={handleToggleBookmark}
-            className="btn-tactile inline-flex h-9 items-center gap-1.5 rounded-full border px-3 meta-sm"
+            className="btn-tactile inline-flex h-11 items-center gap-1.5 rounded-full border px-3.5 meta-sm sm:h-9 sm:px-3"
             style={{
               borderColor: bookmarked ? 'var(--accent)' : 'var(--border-hairline)',
               color: bookmarked ? 'var(--accent-bright)' : 'var(--fg-secondary)',
@@ -215,11 +216,20 @@ export function NoteReaderRail({
           <button
             type="button"
             onClick={handleCopyLink}
-            className="btn-tactile inline-flex h-9 items-center gap-1.5 rounded-full border border-[var(--border-hairline)] px-3 meta-sm text-[var(--fg-secondary)] hover:border-[var(--accent)] hover:text-[var(--fg-primary)]"
+            className="btn-tactile inline-flex h-11 items-center gap-1.5 rounded-full border border-[var(--border-hairline)] px-3.5 meta-sm text-[var(--fg-secondary)] hover:border-[var(--accent)] hover:text-[var(--fg-primary)] sm:h-9 sm:px-3"
           >
-            {copiedLink ? <Check size={13} /> : <Link2 size={13} />}
+            <IconSwap
+              swapped={copiedLink}
+              sizeClass="h-3.5 w-3.5"
+              defaultIcon={<Link2 size={13} />}
+              swappedIcon={<Check size={13} />}
+            />
             <span>{copiedLink ? 'Copied' : 'Share'}</span>
           </button>
+
+          <span className="sr-only" role="status" aria-live="polite">
+            {copiedLink ? 'Note URL copied to clipboard' : ''}
+          </span>
         </div>
       </aside>
     </>
